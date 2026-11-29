@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/images/avatar-alejandro.png';
+
+const timeline = [
+  {
+    period: '2024 — Actualidad',
+    role: 'Lead Full Stack Engineer',
+    company: 'Estudio independiente · Remoto',
+    detail: 'Arquitecto de productos digitales de alto tráfico. Lidero equipos pequeños y diseño sistemas que escalan sin perder detalle humano.',
+  },
+  {
+    period: '2022 — 2024',
+    role: 'Senior Frontend Engineer',
+    company: 'Northwind Labs',
+    detail: 'Construí el sistema de diseño multi-marca y migré la aplicación principal a Astro, reduciendo el JavaScript enviado en un 68 %.',
+  },
+  {
+    period: '2020 — 2022',
+    role: 'Full Stack Developer',
+    company: 'Marea Digital',
+    detail: 'Desarrollé plataformas de comercio y datos en tiempo real, de la API al detalle de interacción en pantalla.',
+  },
+  {
+    period: '2019',
+    role: 'Ingeniería Web · UPC',
+    company: 'Barcelona',
+    detail: 'Proyectos de computer graphics y accesibilidad web que definieron mi forma de trabajar: rendimiento y claridad primero.',
+  },
+];
+---
+
+<section id="sobre-mi" aria-labelledby="sobre-mi-titulo" class="relative mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 md:py-40">
+  <div class="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+    <div class="relative mx-auto w-full max-w-md" data-reveal>
+      <div
+        class="blob-morph relative aspect-square overflow-hidden border border-[var(--glass-border)]"
+        style="box-shadow: 0 30px 90px -30px oklch(0.55 0.25 292 / 0.8)"
+      >
+        <Image
+          src={avatar}
+          alt="Retrato de Alejandro Vega frente a un fondo oscuro con luz violeta"
+          width={720}
+          height={720}
+          format="webp"
+          loading="lazy"
+          class="h-full w-full object-cover"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/50 via-transparent to-transparent" aria-hidden="true"></div>
+      </div>
+      <div class="blob-morph pointer-events-none absolute -inset-3 -z-10 border border-[var(--accent-violet)] opacity-25 blur-md" aria-hidden="true" style="animation-delay: -3s"></div>
+
+      <div class="glass-card mt-8 rounded-2xl p-5" data-spotlight>
+        <p class="font-display text-3xl font-semibold text-[var(--text-primary)]">6+ <span class="text-base font-normal text-[var(--text-muted)]">años construyendo para la web</span></p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+          Me muevo entre el código y el diseño con una obsesión sana por los 60 FPS, el contraste AA y esos detalles que pasan desapercibidos… pero se sienten.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-cyan)]" data-reveal>Sobre mí</p>
+      <h2 id="sobre-mi-titulo" class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl" data-reveal data-reveal-delay="0.06">
+        Código con criterio,<br />
+        <span class="text-[var(--text-muted)]">diseño con intención.</span>
+      </h2>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg" data-reveal data-reveal-delay="0.12">
+        Soy Alejandro, desarrollador full stack de Barcelona. Disfruto especialmente ese punto donde la ingeniería y la interfaz se encuentran: un shader que responde al cursor, una API que no hace esperar, un foco visible que invita a explorar.
+      </p>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]" data-reveal data-reveal-delay="0.16">
+        Trabajo con equipos que valoran la calidad y la velocidad por igual. Si tu proyecto necesita ambas cosas, hablemos.
+      </p>
+
+      <div class="timeline relative mt-12 pl-8" data-reveal data-reveal-delay="0.2">
+        <div class="absolute bottom-2 left-[5px] top-2 w-[2px] overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+          <div class="timeline-fill h-full w-full origin-top rounded-full bg-gradient-to-b from-[var(--accent-violet)] via-[var(--accent-cyan)] to-[var(--accent-magenta)]"></div>
+        </div>
+
+        <ol class="flex flex-col gap-8">
+          {timeline.map((item) => (
+            <li class="relative">
+              <span class="absolute -left-8 top-1.5 h-3 w-3 rounded-full border-2 border-[var(--bg-page)] bg-[var(--accent-cyan)] shadow-[0_0_16px_var(--accent-cyan)]" aria-hidden="true"></span>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-cyan)]">{item.period}</p>
+              <h3 class="mt-1 font-display text-lg font-semibold text-[var(--text-primary)]">{item.role}</h3>
+              <p class="text-xs text-[var(--text-muted)]">{item.company}</p>
+              <p class="mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">{item.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

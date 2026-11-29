@@ -1,0 +1,99 @@
+---
+const firstName = 'Alejandro';
+const lastName = 'Vega';
+const roles = [
+  'Desarrollador Full Stack',
+  'Arquitecto de interfaces',
+  'Ingeniero creativo WebGL',
+];
+
+let letterIndex = 0;
+const toLetters = (word: string) =>
+  [...word].map((letter) => ({ letter, index: letterIndex++ }));
+---
+
+<section
+  id="inicio"
+  aria-labelledby="hero-titulo"
+  class="relative mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center px-5 pb-20 pt-32 sm:px-8 md:pt-36"
+>
+  <div class="relative z-10 max-w-5xl">
+    <p
+      class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs font-medium tracking-wide text-[var(--text-secondary)]"
+      style="background: var(--glass-bg); backdrop-filter: blur(16px);"
+      data-reveal
+    >
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-emerald)] opacity-60"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-emerald)]"></span>
+      </span>
+      Disponible para nuevos proyectos · 2026
+    </p>
+
+    <h1
+      id="hero-titulo"
+      aria-label="Alejandro Vega"
+      class="font-display text-[clamp(3.6rem,14vw,11rem)] font-bold leading-[0.82] tracking-[-0.06em] text-[var(--text-primary)]"
+    >
+      <span aria-hidden="true" class="block">
+        {toLetters(firstName).map(({ letter, index }) => (
+          <span class="hero-char" style={`--char-index:${index}`}>{letter}</span>
+        ))}
+      </span>
+      <span aria-hidden="true" class="text-gradient block">
+        {toLetters(lastName).map(({ letter, index }) => (
+          <span class="hero-char" style={`--char-index:${index}`}>{letter}</span>
+        ))}
+      </span>
+    </h1>
+
+    <p class="sr-only">
+      Desarrollador Full Stack, arquitecto de interfaces e ingeniero creativo WebGL.
+    </p>
+
+    <div class="mt-10 flex min-h-16 flex-col gap-1 sm:mt-12" data-reveal data-reveal-delay="0.6">
+      <p class="text-sm uppercase tracking-[0.28em] text-[var(--text-muted)]">Construyo como</p>
+      <div class="role-rotator relative font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-4xl" aria-hidden="true">
+        {roles.map((role) => <span class="whitespace-nowrap">{role}</span>)}
+      </div>
+    </div>
+
+    <p class="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg" data-reveal data-reveal-delay="0.7">
+      Transformo ideas complejas en experiencias web rápidas, accesibles y memorables.
+      Del sistema de diseño al shader, pasando por la arquitectura del servidor.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4" data-reveal data-reveal-delay="0.8">
+      <a
+        href="#proyectos"
+        data-magnetic
+        class="btn-liquid inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold"
+      >
+        Ver proyectos
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+
+      <a
+        href="/cv-alejandro-vega.pdf"
+        download="CV-Alejandro-Vega.pdf"
+        data-magnetic
+        data-spotlight
+        class="glass-card inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-[var(--text-primary)]"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />
+        </svg>
+        Descargar CV
+      </a>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--text-muted)] md:flex" aria-hidden="true">
+    <span class="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+    <span class="relative h-12 w-px overflow-hidden bg-white/10">
+      <span class="absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_2.4s_ease-in-out_infinite] bg-gradient-to-b from-transparent via-[var(--accent-cyan)] to-transparent"></span>
+    </span>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+const year = new Date().getFullYear();
+
+const socials = [
+  { label: 'GitHub', href: 'https://github.com/alejandrovega' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alejandrovega' },
+  { label: 'Email', href: 'mailto:hola@alejandrovega.dev' },
+];
+---
+
+<footer class="relative mx-auto w-full max-w-6xl px-5 pb-10 pt-6 sm:px-8">
+  <div class="flex flex-col items-center justify-between gap-6 border-t border-[var(--glass-border)] pt-8 sm:flex-row">
+    <p class="text-center text-xs text-[var(--text-muted)] sm:text-left">
+      © {year} Alejandro Vega. Diseñado y construido con intención.
+    </p>
+
+    <ul class="flex items-center gap-5 text-xs text-[var(--text-muted)]">
+      {socials.map((social) => (
+        <li>
+          <a
+            href={social.href}
+            class="transition-colors hover:text-[var(--text-primary)]"
+            rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            target={social.href.startsWith('http') ? '_blank' : undefined}
+          >
+            {social.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href="#inicio"
+      data-magnetic
+      class="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--glass-border-hover)] hover:text-[var(--text-primary)]"
+    >
+      Volver arriba
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </a>
+  </div>
+</footer>

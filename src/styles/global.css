@@ -1,0 +1,639 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/syne";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme {
+  --font-display: "Syne Variable", "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Core oklch color palette */
+  --color-obsidian: oklch(0.118 0.012 285);
+  --color-obsidian-elevated: oklch(0.158 0.016 285);
+  --color-violet-glow: oklch(0.65 0.25 292);
+  --color-cyan-glow: oklch(0.79 0.15 205);
+  --color-magenta-glow: oklch(0.66 0.25 348);
+  --color-emerald-ok: oklch(0.76 0.17 162);
+}
+
+:root {
+  color-scheme: dark;
+  --bg-page: oklch(0.118 0.012 285); /* ~ #07070a */
+  --bg-surface: oklch(0.165 0.016 285 / 0.52);
+  --bg-surface-strong: oklch(0.175 0.018 285 / 0.78);
+  --text-primary: oklch(0.965 0.008 285);
+  --text-secondary: oklch(0.76 0.018 285);
+  --text-muted: oklch(0.64 0.02 285);
+
+  --glass-bg: oklch(0.19 0.018 285 / 0.42);
+  --glass-bg-hover: oklch(0.23 0.022 285 / 0.56);
+  --glass-border: oklch(1 0 0 / 0.08);
+  --glass-border-hover: oklch(1 0 0 / 0.18);
+  --glass-inner-glow: oklch(1 0 0 / 0.06);
+  --glass-spotlight: oklch(0.84 0.14 235 / 0.15);
+  --glass-shadow: 0 24px 60px -16px oklch(0.04 0.01 285 / 0.75);
+
+  --accent-violet: oklch(0.65 0.25 292);
+  --accent-cyan: oklch(0.79 0.15 205);
+  --accent-magenta: oklch(0.66 0.25 348);
+  --accent-emerald: oklch(0.76 0.17 162);
+  --accent-ring: oklch(0.79 0.15 205);
+
+  --chip-bg: oklch(1 0 0 / 0.06);
+  --chip-border: oklch(1 0 0 / 0.1);
+  --noise-opacity: 0.032;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-page: oklch(0.968 0.008 275);
+  --bg-surface: oklch(0.99 0.004 275 / 0.65);
+  --bg-surface-strong: oklch(1 0 0 / 0.85);
+  --text-primary: oklch(0.18 0.02 280);
+  --text-secondary: oklch(0.36 0.025 280);
+  --text-muted: oklch(0.47 0.022 280);
+
+  --glass-bg: oklch(1 0 0 / 0.62);
+  --glass-bg-hover: oklch(1 0 0 / 0.82);
+  --glass-border: oklch(0.2 0.02 280 / 0.1);
+  --glass-border-hover: oklch(0.2 0.02 280 / 0.2);
+  --glass-inner-glow: oklch(1 0 0 / 0.65);
+  --glass-spotlight: oklch(0.62 0.2 285 / 0.14);
+  --glass-shadow: 0 20px 50px -16px oklch(0.22 0.03 280 / 0.14);
+
+  --accent-violet: oklch(0.48 0.2 292);
+  --accent-cyan: oklch(0.47 0.13 225);
+  --accent-magenta: oklch(0.5 0.2 348);
+  --accent-emerald: oklch(0.48 0.13 160);
+  --accent-ring: oklch(0.48 0.2 292);
+
+  --chip-bg: oklch(0.2 0.02 280 / 0.06);
+  --chip-border: oklch(0.2 0.02 280 / 0.12);
+  --noise-opacity: 0.022;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: oklch(0.65 0.25 292 / 0.35);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Subtle tactile film grain */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Glassmorphism surface with inner glow and mouse spotlight */
+.glass-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-inner-glow),
+    var(--glass-shadow);
+  transition:
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 20%),
+    var(--glass-spotlight),
+    transparent 65%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-bg-hover);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.glass-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Liquid animated gradient button */
+.btn-liquid {
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    var(--accent-violet),
+    var(--accent-cyan),
+    var(--accent-magenta),
+    var(--accent-violet)
+  );
+  background-size: 260% 260%;
+  animation: liquid-flow 7s ease infinite;
+  color: oklch(0.99 0 0);
+  box-shadow:
+    0 10px 32px -8px oklch(0.65 0.25 292 / 0.55),
+    inset 0 1px 1px oklch(1 0 0 / 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.btn-liquid:hover {
+  box-shadow:
+    0 16px 40px -6px oklch(0.72 0.22 255 / 0.65),
+    inset 0 1px 1px oklch(1 0 0 / 0.45);
+}
+
+@keyframes liquid-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Infinite marquee */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-scroll-left 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-scroll-right 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right,
+.marquee-track:focus-within .animate-marquee-left,
+.marquee-track:focus-within .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Morphing organic blob avatar */
+.blob-morph {
+  border-radius: 58% 42% 48% 52% / 44% 56% 44% 56%;
+  animation: blob-morph 11s ease-in-out infinite;
+}
+
+@keyframes blob-morph {
+  0%, 100% {
+    border-radius: 58% 42% 48% 52% / 44% 56% 44% 56%;
+  }
+  33% {
+    border-radius: 42% 58% 62% 38% / 56% 38% 62% 44%;
+  }
+  66% {
+    border-radius: 52% 48% 36% 64% / 38% 62% 38% 62%;
+  }
+}
+
+/* CSS Liquid background fallback blobs */
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+}
+
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-7vw, 6vh, 0) scale(0.92); }
+}
+
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.95); }
+  50% { transform: translate3d(5vw, -5vh, 0) scale(1.1); }
+}
+
+.fallback-blob-1 { animation: blob-drift-1 18s ease-in-out infinite; }
+.fallback-blob-2 { animation: blob-drift-2 22s ease-in-out infinite; }
+.fallback-blob-3 { animation: blob-drift-3 20s ease-in-out infinite; }
+
+/* Bento grid blur focus effect: sibling dimming on hover */
+@media (hover: hover) {
+  .bento-grid:has(.project-card:hover) .project-card:not(:hover) {
+    filter: blur(2.5px) brightness(0.76);
+    transform: scale(0.985);
+  }
+}
+
+.project-card {
+  transform-style: preserve-3d;
+  transition:
+    filter 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+/* Custom pointer cursor active only when enabled by JS */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Hero character reveal initial state (enhanced with GSAP/CSS) */
+.hero-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--accent-violet);
+  color: oklch(0.99 0 0);
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* The WebGL canvas is painted above the body background, below all content. */
+main,
+footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* Keep absolute media layers absolute despite the glass-card child rule. */
+.glass-card > .card-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Hero: letters rise out of blur, one after another. */
+.hero-char {
+  animation: hero-char-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(120ms + var(--char-index, 0) * 45ms);
+}
+
+@keyframes hero-char-in {
+  from {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translate3d(0, 0.35em, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.text-gradient {
+  background-image: linear-gradient(100deg, var(--accent-violet), var(--accent-cyan) 48%, var(--accent-magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rotating role, pure CSS so it costs no JavaScript. */
+.role-rotator {
+  min-height: 1.35em;
+}
+
+.role-rotator > span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(0, 0.6em, 0);
+  animation: role-cycle 12s ease-in-out infinite;
+}
+
+.role-rotator > span:nth-child(2) {
+  animation-delay: 4s;
+}
+
+.role-rotator > span:nth-child(3) {
+  animation-delay: 8s;
+}
+
+@keyframes role-cycle {
+  0%, 4% {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0);
+  }
+  9%, 27% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  33%, 100% {
+    opacity: 0;
+    transform: translate3d(0, -0.6em, 0);
+  }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+/* Scroll reveals stay visible when JavaScript is unavailable. */
+html.js-motion [data-reveal] {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translate3d(0, 40px, 0);
+}
+
+/* Technologies: brand-coloured halo and icon on hover. */
+.tech-icon-shell {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.tech-card:hover .tech-icon-shell {
+  border-color: color-mix(in oklab, var(--tech-color) 45%, transparent);
+  box-shadow:
+    0 0 28px -6px var(--tech-color),
+    inset 0 0 18px -10px var(--tech-color);
+}
+
+.tech-card:hover .tech-icon {
+  color: var(--tech-color);
+  filter: drop-shadow(0 0 10px var(--tech-color));
+}
+
+.tech-card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 70%;
+  height: 90%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--tech-color), transparent 70%);
+  opacity: 0;
+  filter: blur(48px);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.tech-card:hover::after {
+  opacity: 0.28;
+}
+
+/* Accessible form fields. */
+.field-input {
+  display: block;
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--glass-border);
+  background: oklch(1 0 0 / 0.04);
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.field-input:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px oklch(0.79 0.15 205 / 0.18);
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: oklch(0.72 0.16 25);
+}
+
+[data-theme="light"] .field-input {
+  background: oklch(0.35 0.02 280 / 0.05);
+}
+
+.field-error {
+  min-height: 1rem;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: oklch(0.78 0.15 25);
+}
+
+[data-theme="light"] .field-error {
+  color: oklch(0.46 0.17 25);
+}
+
+/* Minimal prose styling for project case studies. */
+.prose {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.prose h2,
+.prose h3 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.prose h2 {
+  margin: 2.75rem 0 1rem;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+}
+
+.prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prose ul {
+  margin: 1rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  height: 0.4rem;
+  width: 0.4rem;
+  border-radius: 9999px;
+  background: var(--accent-cyan);
+}
+
+.prose code {
+  border: 1px solid var(--glass-border);
+  border-radius: 0.4rem;
+  background: var(--chip-bg);
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+  color: var(--text-primary);
+}
+
+/* View transitions: quick crossfade plus the named project image morph. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-liquid,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .blob-morph,
+  .fallback-blob-1,
+  .fallback-blob-2,
+  .fallback-blob-3,
+  .hero-char,
+  .role-rotator > span {
+    animation: none !important;
+  }
+  .role-rotator > span {
+    opacity: 0;
+  }
+  .role-rotator > span:first-child {
+    opacity: 1;
+    transform: none;
+  }
+  .timeline-fill {
+    transform: scaleY(1) !important;
+  }
+  html.js-motion [data-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+  .bento-grid:has(.project-card:hover) .project-card:not(:hover) {
+    filter: none;
+    transform: none;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .hero-char {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
