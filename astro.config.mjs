@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://alejandrovega.dev',
+  site: 'https://jebusjuancordero.dev',
   integrations: [
     preact({ compat: false }),
     sitemap(),
