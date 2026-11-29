@@ -4,7 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://jebusjuancordero.dev',
+  site: 'https://jebus-el-grande.github.io',
+  base: '/Portafolio',
   integrations: [
     preact({ compat: false }),
     sitemap(),
