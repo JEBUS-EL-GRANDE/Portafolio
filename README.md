@@ -1,4 +1,4 @@
-# Portafolio — Alejandro Vega
+# Portafolio — 
 
 Portafolio profesional construido con **Astro 6 + TypeScript + Tailwind CSS v4**, animaciones GSAP/ScrollTrigger, smooth scroll con Lenis, shader WebGL (OGL) con fallback CSS y View Transitions de Astro.
 
