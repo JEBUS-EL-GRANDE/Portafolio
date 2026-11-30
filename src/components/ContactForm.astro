@@ -1,4 +1,6 @@
 ---
+import GenerativeCanvas from './GenerativeCanvas.tsx';
+
 const socials = [
   { label: 'GitHub', handle: '@alejandrovega', href: 'https://github.com/alejandrovega' },
   { label: 'LinkedIn', handle: '/in/alejandrovega', href: 'https://www.linkedin.com/in/alejandrovega' },
@@ -6,8 +8,11 @@ const socials = [
 ];
 ---
 
-<section id="contacto" aria-labelledby="contacto-titulo" class="relative mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 md:py-40">
-  <div class="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+<section id="contacto" aria-labelledby="contacto-titulo" class="relative w-full overflow-hidden pb-28 pt-36 md:pb-40 md:pt-56">
+  <GenerativeCanvas preset="contact" client:visible />
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
     <div>
       <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-magenta)]" data-reveal>Contacto</p>
       <h2 id="contacto-titulo" class="font-display text-6xl font-bold leading-[0.95] tracking-tight text-[var(--text-primary)] sm:text-7xl lg:text-8xl" data-reveal data-reveal-delay="0.06">
@@ -92,6 +97,7 @@ const socials = [
           <p id="form-status" class="text-xs text-[var(--text-muted)]" role="status" aria-live="polite"></p>
         </div>
       </form>
+    </div>
     </div>
   </div>
 </section>

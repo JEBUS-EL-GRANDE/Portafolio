@@ -1,4 +1,6 @@
 ---
+import GenerativeCanvas from './GenerativeCanvas.tsx';
+
 const firstName = 'Alejandro';
 const lastName = 'Vega';
 const roles = [
@@ -15,9 +17,12 @@ const toLetters = (word: string) =>
 <section
   id="inicio"
   aria-labelledby="hero-titulo"
-  class="relative mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center px-5 pb-20 pt-32 sm:px-8 md:pt-36"
+  class="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden pb-20 pt-32 md:pt-36"
 >
-  <div class="relative z-10 max-w-5xl">
+  <GenerativeCanvas preset="hero" client:load />
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
+    <div class="max-w-5xl">
     <p
       class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs font-medium tracking-wide text-[var(--text-secondary)]"
       style="background: var(--glass-bg); backdrop-filter: blur(16px);"
@@ -88,9 +93,10 @@ const toLetters = (word: string) =>
         Descargar CV
       </a>
     </div>
+    </div>
   </div>
 
-  <div class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--text-muted)] md:flex" aria-hidden="true">
+  <div class="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--text-muted)] md:flex" aria-hidden="true">
     <span class="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
     <span class="relative h-12 w-px overflow-hidden bg-white/10">
       <span class="absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_2.4s_ease-in-out_infinite] bg-gradient-to-b from-transparent via-[var(--accent-cyan)] to-transparent"></span>
