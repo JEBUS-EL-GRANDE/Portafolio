@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'preact/hooks';
+import { SECTION_VISIBILITY } from '../config/sections';
 
-const NAV_LINKS = [
+const ALL_NAV_LINKS = [
   { label: 'Inicio', href: '/#inicio', section: 'inicio' },
   { label: 'Tecnologías', href: '/#tecnologias', section: 'tecnologias' },
   { label: 'Proyectos', href: '/#proyectos', section: 'proyectos' },
   { label: 'Sobre mí', href: '/#sobre-mi', section: 'sobre-mi' },
   { label: 'Contacto', href: '/#contacto', section: 'contacto' },
 ];
+
+const NAV_LINKS = ALL_NAV_LINKS.filter((link) => {
+  if (link.section === 'proyectos') return SECTION_VISIBILITY.projects;
+  if (link.section === 'sobre-mi') return SECTION_VISIBILITY.about;
+  return true;
+});
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -96,16 +103,16 @@ export default function Navbar() {
         <a
           href="/#inicio"
           class="flex items-center gap-2.5 font-display text-sm font-bold tracking-tight text-[var(--text-primary)] transition-opacity hover:opacity-85"
-          aria-label="Ir al inicio - Alejandro Vega"
+          aria-label="Ir al inicio - Juan Cordero"
         >
           <span
             class="inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-extrabold text-white"
             style="background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan));"
           >
-            AV
+            JC
           </span>
           <span class={`hidden sm:inline transition-all duration-300 ${scrolled ? 'text-xs' : 'text-sm'}`}>
-            Alejandro Vega
+            Juan Cordero
           </span>
         </a>
 

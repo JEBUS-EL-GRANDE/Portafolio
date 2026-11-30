@@ -1,19 +1,19 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import TechIcon from './TechIcon.astro';
+import type { CollectionEntry } from "astro:content";
+import TechIcon from "./TechIcon.astro";
 
 interface Props {
-  tech: CollectionEntry<'tech'>[];
+  tech: CollectionEntry<"tech">[];
 }
 
 const { tech } = Astro.props;
 
 const categories = [
-  'Frontend',
-  'Backend',
-  'Bases de datos',
-  'DevOps',
-  'Herramientas',
+  "Frontend",
+  "Backend",
+  "Bases de datos",
+  "DevOps",
+  "Herramientas",
 ] as const;
 
 let cardIndex = 0;
@@ -25,16 +25,23 @@ let cardIndex = 0;
     if (items.length === 0) return null;
 
     return (
-      <section aria-labelledby={`tech-${category.replace(/\s+/g, '-').toLowerCase()}`}>
+      <section
+        aria-labelledby={`tech-${category.replace(/\s+/g, "-").toLowerCase()}`}
+      >
         <div class="mb-5 flex items-baseline justify-between gap-4">
           <h3
-            id={`tech-${category.replace(/\s+/g, '-').toLowerCase()}`}
+            id={`tech-${category.replace(/\s+/g, "-").toLowerCase()}`}
             class="font-display text-lg font-semibold text-[var(--text-primary)] sm:text-xl"
           >
             {category}
-            <span class="ml-1.5 font-sans text-xs font-normal text-[var(--text-muted)]">/ {String(items.length).padStart(2, '0')}</span>
+            <span class="ml-1.5 font-sans text-xs font-normal text-[var(--text-muted)]">
+              / {String(items.length).padStart(2, "0")}
+            </span>
           </h3>
-          <span class="h-px flex-1 bg-gradient-to-r from-[var(--glass-border-hover)] to-transparent" aria-hidden="true"></span>
+          <span
+            class="h-px flex-1 bg-gradient-to-r from-[var(--glass-border-hover)] to-transparent"
+            aria-hidden="true"
+          ></span>
         </div>
 
         <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
@@ -46,7 +53,10 @@ let cardIndex = 0;
                 data-spotlight
               >
                 <div class="tech-icon-shell mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-white/5">
-                  <TechIcon name={item.data.icon} class="tech-icon h-6 w-6 text-[var(--text-secondary)] transition-all duration-300" />
+                  <TechIcon
+                    name={item.data.icon}
+                    class="tech-icon h-6 w-6 text-[var(--text-secondary)] transition-all duration-300"
+                  />
                 </div>
                 <h4 class="font-display text-sm font-semibold leading-tight text-[var(--text-primary)] sm:text-base">
                   {item.data.name}
@@ -55,7 +65,7 @@ let cardIndex = 0;
                   {item.data.level}
                 </p>
                 <p class="mt-3 text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                  {item.data.years} {item.data.years === 1 ? 'año' : 'años'}
+                  {item.data.years} {item.data.years === 1 ? "año" : "años"}
                 </p>
               </article>
             </li>

@@ -15,9 +15,9 @@ interface Props {
   schema?: Record<string, unknown>;
 }
 
-const SITE_TITLE = 'Alejandro Vega — Desarrollador Full Stack';
+const SITE_TITLE = 'Juan Cordero — Desarrollador Full Stack';
 const SITE_DESCRIPTION =
-  'Portafolio de Alejandro Vega: arquitectura web, interfaces creativas y sistemas full stack rápidos, accesibles y con alma.';
+  'Portafolio de Juan Cordero: arquitectura web, interfaces creativas y sistemas full stack rápidos, accesibles y con alma.';
 
 const {
   title = SITE_TITLE,
@@ -28,7 +28,7 @@ const {
   schema,
 } = Astro.props;
 
-const fullTitle = title.includes('Alejandro') ? title : `${title} — Alejandro Vega`;
+const fullTitle = title.includes('Juan') ? title : `${title} — Juan Cordero`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const ogImageURL = new URL(ogImage, Astro.site ?? Astro.url);
 ---
@@ -47,13 +47,13 @@ const ogImageURL = new URL(ogImage, Astro.site ?? Astro.url);
     <meta name="theme-color" content="#07070a" />
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Alejandro Vega" />
+    <meta property="og:site_name" content="Juan Cordero" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:image" content={ogImageURL.href} />
-    <meta property="og:image:alt" content="Vista previa del portafolio de Alejandro Vega" />
+    <meta property="og:image:alt" content="Vista previa del portafolio de Juan Cordero" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
     <meta name="twitter:card" content="summary_large_image" />

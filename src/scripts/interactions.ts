@@ -241,9 +241,9 @@ function attachContactForm(signal: AbortSignal) {
       const name = String(data.get('name') ?? '').trim();
       const email = String(data.get('email') ?? '').trim();
       const message = String(data.get('message') ?? '').trim();
-      const subject = encodeURIComponent(`Hola Alejandro, soy ${name}`);
+      const subject = encodeURIComponent(`Hola Juan, soy ${name}`);
       const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
-      window.location.href = `mailto:hola@alejandrovega.dev?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:juanernestocorderopozo@gmail.com?subject=${subject}&body=${body}`;
 
       // To receive submissions without an email client, replace the mailto above
       // with a fetch() to your own endpoint (Formspree, Resend, a serverless fn).

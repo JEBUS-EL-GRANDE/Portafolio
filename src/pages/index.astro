@@ -7,6 +7,7 @@ import TechGrid from '../components/TechGrid.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import About from '../components/About.astro';
 import ContactForm from '../components/ContactForm.astro';
+import { SECTION_VISIBILITY } from '../config/sections';
 
 const projects = (await getCollection('projects', ({ data }) => data.featured)).sort(
   (a, b) => a.data.order - b.data.order
@@ -16,15 +17,15 @@ const tech = (await getCollection('tech')).sort((a, b) => b.data.years - a.data.
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Alejandro Vega',
+  name: 'Juan Cordero',
   url: 'https://alejandrovega.dev',
-  email: 'mailto:hola@alejandrovega.dev',
+  email: 'mailto:juanernestocorderopozo@gmail.com',
   jobTitle: 'Desarrollador Full Stack',
   description:
     'Arquitecto web y desarrollador full stack especializado en interfaces creativas, rendimiento y accesibilidad.',
   sameAs: [
-    'https://github.com/alejandrovega',
-    'https://www.linkedin.com/in/alejandrovega',
+    'https://github.com/JEBUS-EL-GRANDE',
+    'https://www.linkedin.com/in/juan-ernesto-cordero-pozo-936260432?utm_source=share_via&utm_content=profile&utm_medium=member_android',
   ],
   knowsAbout: tech.map((item) => item.data.name),
 };
@@ -48,27 +49,29 @@ const personSchema = {
     <TechGrid tech={tech} />
   </section>
 
-  <section id="proyectos" aria-labelledby="proyectos-titulo" class="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28">
-    <header class="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-      <div class="max-w-2xl">
-        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-violet)]" data-reveal>Trabajo seleccionado</p>
-        <h2 id="proyectos-titulo" class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-5xl" data-reveal data-reveal-delay="0.06">
-          Proyectos <span class="text-[var(--text-muted)]">destacados</span>
-        </h2>
-        <p class="mt-5 text-base leading-relaxed text-[var(--text-secondary)]" data-reveal data-reveal-delay="0.12">
-          Seis casos reales donde el rendimiento, la arquitectura y la estética tuvieron que convivir. Pasa el cursor para sentir el líquido.
+  {SECTION_VISIBILITY.projects && (
+    <section id="proyectos" aria-labelledby="proyectos-titulo" class="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28">
+      <header class="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-violet)]" data-reveal>Trabajo seleccionado</p>
+          <h2 id="proyectos-titulo" class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-5xl" data-reveal data-reveal-delay="0.06">
+            Proyectos <span class="text-[var(--text-muted)]">destacados</span>
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-[var(--text-secondary)]" data-reveal data-reveal-delay="0.12">
+            Seis casos reales donde el rendimiento, la arquitectura y la estética tuvieron que convivir. Pasa el cursor para sentir el líquido.
+          </p>
+        </div>
+        <p class="shrink-0 text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]" data-reveal data-reveal-delay="0.18">
+          {String(projects.length).padStart(2, '0')} proyectos · 2024—2026
         </p>
-      </div>
-      <p class="shrink-0 text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]" data-reveal data-reveal-delay="0.18">
-        {String(projects.length).padStart(2, '0')} proyectos · 2024—2026
-      </p>
-    </header>
+      </header>
 
-    <ul class="bento-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[17rem]">
-      {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
-    </ul>
-  </section>
+      <ul class="bento-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[17rem]">
+        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      </ul>
+    </section>
+  )}
 
-  <About />
+  {SECTION_VISIBILITY.about && <About />}
   <ContactForm />
 </BaseLayout>

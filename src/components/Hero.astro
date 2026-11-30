@@ -1,8 +1,11 @@
 ---
 import GenerativeCanvas from './GenerativeCanvas.tsx';
+import { SECTION_VISIBILITY } from '../config/sections';
 
-const firstName = 'Alejandro';
-const lastName = 'Vega';
+const firstName = 'Juan';
+const lastName = 'Cordero';
+const primaryCtaHref = SECTION_VISIBILITY.projects ? '#proyectos' : '#tecnologias';
+const primaryCtaLabel = SECTION_VISIBILITY.projects ? 'Ver proyectos' : 'Ver tecnologías';
 const roles = [
   'Desarrollador Full Stack',
   'Arquitecto de interfaces',
@@ -37,7 +40,7 @@ const toLetters = (word: string) =>
 
     <h1
       id="hero-titulo"
-      aria-label="Alejandro Vega"
+      aria-label="Juan Cordero"
       class="font-display text-[clamp(3.6rem,14vw,11rem)] font-bold leading-[0.82] tracking-[-0.06em] text-[var(--text-primary)]"
     >
       <span aria-hidden="true" class="block">
@@ -70,27 +73,14 @@ const toLetters = (word: string) =>
 
     <div class="mt-10 flex flex-wrap items-center gap-4" data-reveal data-reveal-delay="0.8">
       <a
-        href="#proyectos"
+        href={primaryCtaHref}
         data-magnetic
         class="btn-liquid inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold"
       >
-        Ver proyectos
+        {primaryCtaLabel}
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
-      </a>
-
-      <a
-        href="/cv-alejandro-vega.pdf"
-        download="CV-Alejandro-Vega.pdf"
-        data-magnetic
-        data-spotlight
-        class="glass-card inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-[var(--text-primary)]"
-      >
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />
-        </svg>
-        Descargar CV
       </a>
     </div>
     </div>

@@ -29,7 +29,7 @@ const projects = defineCollection({
       featured: z.boolean().default(true),
     }),
 });
-
+//El esquema que valida ese JSON está en
 const tech = defineCollection({
   loader: file('src/content/tech.json'),
   schema: z.object({

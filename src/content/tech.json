@@ -1,10 +1,15 @@
+//El esquema que valida ese JSON está en content.config.ts 'Frontend',
+//'Backend',
+//'Bases de datos',
+//'DevOps',
+//'Herramientas',
 [
   {
     "id": "typescript",
     "name": "TypeScript",
     "category": "Frontend",
-    "level": "Experto · 6 años",
-    "years": 6,
+    "level": "Avanzado · 3 meses",
+    "years": 3,
     "color": "#3178C6",
     "icon": "typescript"
   },
@@ -12,44 +17,44 @@
     "id": "astro",
     "name": "Astro",
     "category": "Frontend",
-    "level": "Avanzado · 3 años",
-    "years": 3,
+    "level": "Avanzado · 1 mes",
+    "years": 1,
     "color": "#FF5D01",
     "icon": "astro"
-  },
-  {
-    "id": "react",
-    "name": "React & Next.js",
-    "category": "Frontend",
-    "level": "Experto · 5 años",
-    "years": 5,
-    "color": "#61DAFB",
-    "icon": "react"
   },
   {
     "id": "tailwind",
     "name": "Tailwind CSS",
     "category": "Frontend",
-    "level": "Experto · 4 años",
-    "years": 4,
+    "level": "Avanzado · 2 años",
+    "years": 2,
     "color": "#38BDF8",
     "icon": "tailwind"
   },
   {
-    "id": "webgl",
-    "name": "WebGL & OGL",
+    "id": "html",
+    "name": "HTML",
+    "category": "Frontend",
+    "level": "Avanzado · 2 años",
+    "years": 2,
+    "color": "#E34F26",
+    "icon": "html"
+  },
+  {
+    "id": "css",
+    "name": "CSS",
     "category": "Frontend",
     "level": "Avanzado · 3 años",
     "years": 3,
-    "color": "#A855F7",
-    "icon": "webgl"
+    "color": "#1572B6",
+    "icon": "css"
   },
   {
     "id": "nodejs",
     "name": "Node.js",
     "category": "Backend",
-    "level": "Experto · 6 años",
-    "years": 6,
+    "level": "Avanzado · 2 años",
+    "years": 2,
     "color": "#5FA04E",
     "icon": "nodejs"
   },
@@ -57,126 +62,144 @@
     "id": "go",
     "name": "Go",
     "category": "Backend",
-    "level": "Avanzado · 3 años",
-    "years": 3,
+    "level": "Intermedio · 2 años",
+    "years": 2,
     "color": "#00ADD8",
     "icon": "go"
   },
   {
-    "id": "rust",
-    "name": "Rust",
+    "id": "laravel",
+    "name": "Laravel",
     "category": "Backend",
-    "level": "Intermedio · 2 años",
+    "level": "Avanzado · 2 años",
     "years": 2,
-    "color": "#F97316",
-    "icon": "rust"
+    "color": "#FF2D20",
+    "icon": "laravel"
   },
   {
-    "id": "graphql",
-    "name": "GraphQL & tRPC",
+    "id": "php",
+    "name": "PHP",
     "category": "Backend",
-    "level": "Avanzado · 4 años",
-    "years": 4,
-    "color": "#E535AB",
-    "icon": "graphql"
+    "level": "Avanzado · 2 años",
+    "years": 2,
+    "color": "#777BB4",
+    "icon": "php"
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "category": "Backend",
+    "level": "Avanzado · 3 años",
+    "years": 3,
+    "color": "#ED8B00",
+    "icon": "java"
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "category": "Backend",
+    "level": "Avanzado · 3 años",
+    "years": 3,
+    "color": "#3776AB",
+    "icon": "python"
+  },
+  {
+    "id": "lua",
+    "name": "Lua",
+    "category": "Backend",
+    "level": "Intermedio · 1 año",
+    "years": 1,
+    "color": "#5C7CFA",
+    "icon": "lua"
   },
   {
     "id": "postgresql",
     "name": "PostgreSQL",
     "category": "Bases de datos",
-    "level": "Experto · 5 años",
-    "years": 5,
+    "level": "Avanzado · 2 años",
+    "years": 2,
     "color": "#4F7DF3",
     "icon": "postgresql"
   },
   {
-    "id": "redis",
-    "name": "Redis",
+    "id": "mariadb",
+    "name": "MariaDB",
     "category": "Bases de datos",
-    "level": "Avanzado · 4 años",
-    "years": 4,
-    "color": "#FF4438",
-    "icon": "redis"
-  },
-  {
-    "id": "drizzle",
-    "name": "Drizzle & Prisma",
-    "category": "Bases de datos",
-    "level": "Avanzado · 3 años",
-    "years": 3,
-    "color": "#C5F74F",
-    "icon": "drizzle"
+    "level": "Avanzado · 2 años",
+    "years": 2,
+    "color": "#C0765A",
+    "icon": "mariadb"
   },
   {
     "id": "mongodb",
     "name": "MongoDB",
     "category": "Bases de datos",
-    "level": "Avanzado · 4 años",
-    "years": 4,
+    "level": "Intermedio · 2 años",
+    "years": 2,
     "color": "#47A248",
     "icon": "mongodb"
+  },
+  {
+    "id": "neo4j",
+    "name": "Neo4j",
+    "category": "Bases de datos",
+    "level": "Intermedio · 1 año",
+    "years": 1,
+    "color": "#018BFF",
+    "icon": "neo4j"
+  },
+  {
+    "id": "firebase",
+    "name": "Firebase",
+    "category": "Bases de datos",
+    "level": "Intermedio · 2 años",
+    "years": 2,
+    "color": "#FFCA28",
+    "icon": "firebase"
   },
   {
     "id": "docker",
     "name": "Docker",
     "category": "DevOps",
-    "level": "Experto · 5 años",
-    "years": 5,
-    "color": "#2496ED",
-    "icon": "docker"
-  },
-  {
-    "id": "kubernetes",
-    "name": "Kubernetes",
-    "category": "DevOps",
     "level": "Intermedio · 2 años",
     "years": 2,
-    "color": "#326CE5",
-    "icon": "kubernetes"
+    "color": "#2496ED",
+    "icon": "docker"
   },
   {
     "id": "github-actions",
     "name": "GitHub Actions",
     "category": "DevOps",
-    "level": "Avanzado · 4 años",
-    "years": 4,
+    "level": "Intermedio · 2 años",
+    "years": 2,
     "color": "#2088FF",
     "icon": "github-actions"
-  },
-  {
-    "id": "cloudflare",
-    "name": "Cloudflare Edge",
-    "category": "DevOps",
-    "level": "Avanzado · 3 años",
-    "years": 3,
-    "color": "#F38020",
-    "icon": "cloudflare"
   },
   {
     "id": "vite",
     "name": "Vite",
     "category": "Herramientas",
-    "level": "Experto · 4 años",
-    "years": 4,
+    "level": "Avanzado · 2 años",
+    "years": 2,
     "color": "#646CFF",
     "icon": "vite"
   },
   {
-    "id": "gsap",
-    "name": "GSAP",
+    "id": "android-studio",
+    "name": "Android Studio",
+    "category": "Herramientas",
+    "level": "Intermedio · 2 años",
+    "years": 2,
+    "color": "#3DDC84",
+    "icon": "android-studio"
+  },
+  {
+    "id": "vscode",
+    "name": "VS Code",
     "category": "Herramientas",
     "level": "Avanzado · 3 años",
     "years": 3,
-    "color": "#88CE02",
-    "icon": "gsap"
-  },
-  {
-    "id": "figma",
-    "name": "Figma",
-    "category": "Herramientas",
-    "level": "Avanzado · 4 años",
-    "years": 4,
-    "color": "#F24E1E",
-    "icon": "figma"
+    "color": "#007ACC",
+    "icon": "vscode"
   }
 ]
