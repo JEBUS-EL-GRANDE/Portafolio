@@ -1,3 +1,5 @@
+/**Hoja de estilos principal con Tailwind CSS v4, fuentes (Inter Variable y Syne Variable), 
+ * variables de color en espacio oklch para modo oscuro y claro ([data-theme="light"]), utilidades visuales y animaciones CSS. */
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/syne";
@@ -19,7 +21,8 @@
 
 :root {
   color-scheme: dark;
-  --bg-page: oklch(0.118 0.012 285); /* ~ #07070a */
+  --bg-page: oklch(0.118 0.012 285);
+  /* ~ #07070a */
   --bg-surface: oklch(0.165 0.016 285 / 0.52);
   --bg-surface-strong: oklch(0.175 0.018 285 / 0.78);
   --text-primary: oklch(0.965 0.008 285);
@@ -94,7 +97,11 @@
     transition: background-color 0.35s ease, color 0.35s ease;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
   }
@@ -147,11 +154,9 @@
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(
-    420px circle at var(--mouse-x, 50%) var(--mouse-y, 20%),
-    var(--glass-spotlight),
-    transparent 65%
-  );
+  background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 20%),
+      var(--glass-spotlight),
+      transparent 65%);
   transition: opacity 0.35s ease;
   z-index: 1;
 }
@@ -165,7 +170,7 @@
   opacity: 1;
 }
 
-.glass-card > * {
+.glass-card>* {
   position: relative;
   z-index: 2;
 }
@@ -173,13 +178,11 @@
 /* Liquid animated gradient button */
 .btn-liquid {
   position: relative;
-  background: linear-gradient(
-    120deg,
-    var(--accent-violet),
-    var(--accent-cyan),
-    var(--accent-magenta),
-    var(--accent-violet)
-  );
+  background: linear-gradient(120deg,
+      var(--accent-violet),
+      var(--accent-cyan),
+      var(--accent-magenta),
+      var(--accent-violet));
   background-size: 260% 260%;
   animation: liquid-flow 7s ease infinite;
   color: oklch(0.99 0 0);
@@ -196,9 +199,12 @@
 }
 
 @keyframes liquid-flow {
-  0%, 100% {
+
+  0%,
+  100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
@@ -214,6 +220,7 @@
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -223,6 +230,7 @@
   0% {
     transform: translate3d(-50%, 0, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
@@ -252,12 +260,16 @@
 }
 
 @keyframes blob-morph {
-  0%, 100% {
+
+  0%,
+  100% {
     border-radius: 58% 42% 48% 52% / 44% 56% 44% 56%;
   }
+
   33% {
     border-radius: 42% 58% 62% 38% / 56% 38% 62% 44%;
   }
+
   66% {
     border-radius: 52% 48% 36% 64% / 38% 62% 38% 62%;
   }
@@ -265,23 +277,52 @@
 
 /* CSS Liquid background fallback blobs */
 @keyframes blob-drift-1 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.12);
+  }
 }
 
 @keyframes blob-drift-2 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
-  50% { transform: translate3d(-7vw, 6vh, 0) scale(0.92); }
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+
+  50% {
+    transform: translate3d(-7vw, 6vh, 0) scale(0.92);
+  }
 }
 
 @keyframes blob-drift-3 {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(0.95); }
-  50% { transform: translate3d(5vw, -5vh, 0) scale(1.1); }
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+
+  50% {
+    transform: translate3d(5vw, -5vh, 0) scale(1.1);
+  }
 }
 
-.fallback-blob-1 { animation: blob-drift-1 18s ease-in-out infinite; }
-.fallback-blob-2 { animation: blob-drift-2 22s ease-in-out infinite; }
-.fallback-blob-3 { animation: blob-drift-3 20s ease-in-out infinite; }
+.fallback-blob-1 {
+  animation: blob-drift-1 18s ease-in-out infinite;
+}
+
+.fallback-blob-2 {
+  animation: blob-drift-2 22s ease-in-out infinite;
+}
+
+.fallback-blob-3 {
+  animation: blob-drift-3 20s ease-in-out infinite;
+}
 
 /* Bento grid blur focus effect: sibling dimming on hover */
 @media (hover: hover) {
@@ -301,6 +342,7 @@
 
 /* Custom pointer cursor active only when enabled by JS */
 @media (pointer: fine) {
+
   html.has-custom-cursor,
   html.has-custom-cursor a,
   html.has-custom-cursor button,
@@ -341,7 +383,7 @@ footer {
 }
 
 /* Keep absolute media layers absolute despite the glass-card child rule. */
-.glass-card > .card-media {
+.glass-card>.card-media {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -359,6 +401,7 @@ footer {
     filter: blur(20px);
     transform: translate3d(0, 0.35em, 0) scale(0.92);
   }
+
   to {
     opacity: 1;
     filter: blur(0);
@@ -378,7 +421,7 @@ footer {
   min-height: 1.35em;
 }
 
-.role-rotator > span {
+.role-rotator>span {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -386,32 +429,43 @@ footer {
   animation: role-cycle 12s ease-in-out infinite;
 }
 
-.role-rotator > span:nth-child(2) {
+.role-rotator>span:nth-child(2) {
   animation-delay: 4s;
 }
 
-.role-rotator > span:nth-child(3) {
+.role-rotator>span:nth-child(3) {
   animation-delay: 8s;
 }
 
 @keyframes role-cycle {
-  0%, 4% {
+
+  0%,
+  4% {
     opacity: 0;
     transform: translate3d(0, 0.6em, 0);
   }
-  9%, 27% {
+
+  9%,
+  27% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
-  33%, 100% {
+
+  33%,
+  100% {
     opacity: 0;
     transform: translate3d(0, -0.6em, 0);
   }
 }
 
 @keyframes scroll-cue {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(200%); }
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(200%);
+  }
 }
 
 /* Scroll reveals stay visible when JavaScript is unavailable. */
@@ -591,6 +645,7 @@ html.js-motion [data-reveal] {
   html {
     scroll-behavior: auto;
   }
+
   .btn-liquid,
   .animate-marquee-left,
   .animate-marquee-right,
@@ -599,38 +654,46 @@ html.js-motion [data-reveal] {
   .fallback-blob-2,
   .fallback-blob-3,
   .hero-char,
-  .role-rotator > span {
+  .role-rotator>span {
     animation: none !important;
   }
-  .role-rotator > span {
+
+  .role-rotator>span {
     opacity: 0;
   }
-  .role-rotator > span:first-child {
+
+  .role-rotator>span:first-child {
     opacity: 1;
     transform: none;
   }
+
   .timeline-fill {
     transform: scaleY(1) !important;
   }
+
   html.js-motion [data-reveal] {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
   }
+
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
   }
+
   .bento-grid:has(.project-card:hover) .project-card:not(:hover) {
     filter: none;
     transform: none;
   }
+
   [data-reveal] {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
   }
+
   .hero-char {
     opacity: 1 !important;
     filter: none !important;

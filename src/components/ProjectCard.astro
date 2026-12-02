@@ -1,9 +1,9 @@
 ---
-import { Picture } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import { Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
 
 interface Props {
-  project: CollectionEntry<'projects'>;
+  project: CollectionEntry<"projects">;
   index: number;
 }
 
@@ -11,35 +11,54 @@ const { project, index } = Astro.props;
 const { data } = project;
 
 const bentoClasses: Record<string, string> = {
-  large: 'sm:col-span-2 lg:col-span-7 lg:row-span-2',
-  wide: 'sm:col-span-2 lg:col-span-5 lg:row-span-2',
-  tall: 'lg:col-span-4 lg:row-span-2',
-  standard: 'lg:col-span-5 lg:row-span-1',
-  compact: 'lg:col-span-3 lg:row-span-2',
+  large: "sm:col-span-2 lg:col-span-7 lg:row-span-2",
+  wide: "sm:col-span-2 lg:col-span-5 lg:row-span-2",
+  tall: "lg:col-span-4 lg:row-span-2",
+  standard: "lg:col-span-5 lg:row-span-1",
+  compact: "lg:col-span-3 lg:row-span-2",
 };
 
 const href = `/proyectos/${project.id}/`;
 ---
 
-<li class:list={['min-h-[22rem] lg:min-h-0', bentoClasses[data.bentoSize] ?? bentoClasses.standard]} data-reveal data-reveal-delay={(index % 3) * 0.08}>
+<!--Tarjeta individual para la cuadrícula Bento de proyectos; muestra imagen optimizada, metadatos, etiquetas, enlace al caso de estudio y enlaces a demo/repositorio. -->
+<li
+  class:list={[
+    "min-h-[22rem] lg:min-h-0",
+    bentoClasses[data.bentoSize] ?? bentoClasses.standard,
+  ]}
+  data-reveal
+  data-reveal-delay={(index % 3) * 0.08}
+>
   <article
     class="project-card glass-card group relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl lg:min-h-0"
     style={`--project-accent: ${data.accentColor}`}
     data-tilt
     data-spotlight
   >
-    <div class="card-media absolute inset-0 overflow-hidden" data-liquid-image transition:name={`proyecto-${project.id}`}>
+    <div
+      class="card-media absolute inset-0 overflow-hidden"
+      data-liquid-image
+      transition:name={`proyecto-${project.id}`}
+    >
       <Picture
         src={data.image}
         alt={data.imageAlt}
         widths={[480, 800, 1200, 1600]}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 60vw"
-        formats={['avif', 'webp']}
-        loading={index < 2 ? 'eager' : 'lazy'}
+        formats={["avif", "webp"]}
+        loading={index < 2 ? "eager" : "lazy"}
         class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
       />
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={`background: radial-gradient(circle at 50% 120%, ${data.accentColor}33, transparent 65%)`} aria-hidden="true"></div>
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={`background: radial-gradient(circle at 50% 120%, ${data.accentColor}33, transparent 65%)`}
+        aria-hidden="true"
+      ></div>
     </div>
 
     <div class="relative z-10 flex flex-col gap-3 p-5 sm:p-6">
@@ -50,13 +69,18 @@ const href = `/proyectos/${project.id}/`;
       </div>
 
       <h3 class="font-display text-2xl font-semibold leading-tight text-[var(--text-primary)] sm:text-3xl">
-        <a href={href} class="transition-colors hover:text-[var(--accent-cyan)] focus-visible:text-[var(--accent-cyan)]">
+        <a
+          href={href}
+          class="transition-colors hover:text-[var(--accent-cyan)] focus-visible:text-[var(--accent-cyan)]"
+        >
           {data.title}
           <span class="sr-only"> — ver caso de estudio</span>
         </a>
       </h3>
 
-      <p class="line-clamp-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:line-clamp-3">{data.description}</p>
+      <p class="line-clamp-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:line-clamp-3">
+        {data.description}
+      </p>
 
       <ul class="flex flex-wrap gap-1.5" aria-label="Tecnologías usadas">
         {data.tags.slice(0, 4).map((tag) => (
@@ -67,12 +91,40 @@ const href = `/proyectos/${project.id}/`;
       </ul>
 
       <div class="mt-2 flex flex-wrap items-center gap-4 text-xs font-medium">
-        <a href={href} class="inline-flex items-center gap-1.5 text-[var(--text-primary)] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[var(--accent-cyan)]">
+        <a
+          href={href}
+          class="inline-flex items-center gap-1.5 text-[var(--text-primary)] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[var(--accent-cyan)]"
+        >
           Ver caso
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </a>
-        <a href={data.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">Demo ↗</a>
-        <a href={data.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">GitHub ↗</a>
+        <a
+          href={data.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+        >
+          Demo ↗
+        </a>
+        <a
+          href={data.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+        >
+          GitHub ↗
+        </a>
       </div>
     </div>
   </article>

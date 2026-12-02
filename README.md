@@ -94,3 +94,34 @@ Edita `src/content/tech.json` y añade un objeto al array:
 - Islas Preact solo en `Navbar` (`client:idle`), `Cursor` (`client:idle`) y `LiquidBackground` (`client:visible`); el resto es HTML estático.
 - Imágenes optimizadas con `<Picture>` (AVIF + WebP) e `<Image>` (WebP), con `sizes` y lazy loading.
 - Shader limitado a 30 FPS, DPR máximo 1.25 y pausado cuando la pestaña está oculta.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+dededdedwze================================
+
+
+
+
+
+
+
+
+## Carpeta `.astro/` (archivos autogenerados por Astro)
+
+> Nota: Astro genera y actualiza esta carpeta automáticamente al ejecutar `astro sync`, `dev` o `build`. No debe editarse manualmente.
+
+
+src/components/ (componentes de UI)

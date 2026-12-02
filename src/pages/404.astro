@@ -1,13 +1,28 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Página no encontrada" description="La página que buscas no existe o ha cambiado de dirección.">
+<!--Página de error 404 para rutas no encontradas, con enlace de retorno al inicio.-->
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o ha cambiado de dirección."
+>
   <section class="relative mx-auto flex min-h-[80svh] w-full max-w-3xl flex-col items-center justify-center px-5 text-center">
-    <p class="font-display text-[clamp(6rem,22vw,14rem)] font-bold leading-none text-gradient" aria-hidden="true">404</p>
+    <p
+      class="font-display text-[clamp(6rem,22vw,14rem)] font-bold leading-none text-gradient"
+      aria-hidden="true"
+    >
+      404
+    </p>
     <h1 class="sr-only">Página no encontrada</h1>
-    <p class="mt-4 text-lg text-[var(--text-secondary)]">Esta ruta se perdió en el éter. Volvamos al inicio.</p>
-    <a href="/" data-magnetic class="btn-liquid mt-8 inline-flex rounded-full px-7 py-3.5 text-sm font-semibold">
+    <p class="mt-4 text-lg text-[var(--text-secondary)]">
+      Esta ruta se perdió en el éter. Volvamos al inicio.
+    </p>
+    <a
+      href="/"
+      data-magnetic
+      class="btn-liquid mt-8 inline-flex rounded-full px-7 py-3.5 text-sm font-semibold"
+    >
       Volver al portafolio
     </a>
   </section>

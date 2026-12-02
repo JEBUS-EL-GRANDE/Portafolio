@@ -1,17 +1,17 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { Picture } from 'astro:assets';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Picture } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
 interface Props {
-  project: CollectionEntry<'projects'>;
-  nextProject: CollectionEntry<'projects'>;
+  project: CollectionEntry<"projects">;
+  nextProject: CollectionEntry<"projects">;
 }
 
 export async function getStaticPaths() {
-  const projects = (await getCollection('projects', ({ data }) => data.featured)).sort(
-    (a, b) => a.data.order - b.data.order
-  );
+  const projects = (
+    await getCollection("projects", ({ data }) => data.featured)
+  ).sort((a, b) => a.data.order - b.data.order);
 
   return projects.map((project, index) => ({
     params: { slug: project.id },
@@ -27,20 +27,22 @@ const { Content } = await render(project);
 const { data } = project;
 
 const projectSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'CreativeWork',
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
   name: data.title,
   description: data.description,
   dateCreated: data.year,
   author: {
-    '@type': 'Person',
-    name: 'Juan Cordero',
-    url: 'https://alejandrovega.dev',
+    "@type": "Person",
+    name: "Juan Cordero",
+    url: "https://alejandrovega.dev",
   },
-  keywords: data.tags.join(', '),
+  keywords: data.tags.join(", "),
 };
 ---
 
+<!--Ruta dinámica que genera una página estática de detalle para cada proyecto destacado con sus métricas,
+ tecnologías, contenido Markdown y enlace al siguiente proyecto.-->
 <BaseLayout
   title={data.title}
   description={data.description}
@@ -53,7 +55,18 @@ const projectSchema = {
       href="/#proyectos"
       class="mb-10 inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--glass-border-hover)] hover:text-[var(--text-primary)]"
     >
-      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+      <svg
+        class="h-3.5 w-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </svg>
       Todos los proyectos
     </a>
 
@@ -63,16 +76,31 @@ const projectSchema = {
         <span aria-hidden="true">·</span>
         <span>{data.role}</span>
       </div>
-      <h1 class="font-display text-5xl font-bold leading-[0.98] tracking-tight text-[var(--text-primary)] sm:text-7xl lg:text-8xl" data-reveal>
+      <h1
+        class="font-display text-5xl font-bold leading-[0.98] tracking-tight text-[var(--text-primary)] sm:text-7xl lg:text-8xl"
+        data-reveal
+      >
         {data.title}
       </h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)]" data-reveal data-reveal-delay="0.08">
+      <p
+        class="mt-7 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)]"
+        data-reveal
+        data-reveal-delay="0.08"
+      >
         {data.description}
       </p>
 
-      <ul class="mt-8 flex flex-wrap gap-2" aria-label="Tecnologías del proyecto" data-reveal data-reveal-delay="0.14">
+      <ul
+        class="mt-8 flex flex-wrap gap-2"
+        aria-label="Tecnologías del proyecto"
+        data-reveal
+        data-reveal-delay="0.14"
+      >
         {data.tags.map((tag) => (
-          <li class="rounded-full border border-[var(--glass-border)] px-3 py-1.5 text-xs text-[var(--text-secondary)]" style="background: var(--glass-bg)">
+          <li
+            class="rounded-full border border-[var(--glass-border)] px-3 py-1.5 text-xs text-[var(--text-secondary)]"
+            style="background: var(--glass-bg)"
+          >
             {tag}
           </li>
         ))}
@@ -90,11 +118,14 @@ const projectSchema = {
         alt={data.imageAlt}
         widths={[720, 1200, 1600]}
         sizes="(max-width: 768px) 100vw, 1150px"
-        formats={['avif', 'webp']}
+        formats={["avif", "webp"]}
         loading="eager"
         class="h-full w-full object-cover"
       />
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/50 to-transparent" aria-hidden="true"></div>
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/50 to-transparent"
+        aria-hidden="true"
+      ></div>
     </div>
 
     <div class="grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-16">
@@ -104,36 +135,77 @@ const projectSchema = {
 
       <aside class="space-y-6" data-reveal data-reveal-delay="0.1">
         <div class="glass-card rounded-3xl p-6" data-spotlight>
-          <h2 class="font-display text-sm font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Impacto</h2>
+          <h2 class="font-display text-sm font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+            Impacto
+          </h2>
           <dl class="mt-5 flex flex-col gap-5">
             {data.metrics.map((metric) => (
               <div>
                 <dt class="text-xs text-[var(--text-muted)]">{metric.label}</dt>
-                <dd class="mt-1 font-display text-xl font-semibold" style={`color: ${data.accentColor}`}>{metric.value}</dd>
+                <dd
+                  class="mt-1 font-display text-xl font-semibold"
+                  style={`color: ${data.accentColor}`}
+                >
+                  {metric.value}
+                </dd>
               </div>
             ))}
           </dl>
         </div>
 
         <div class="flex flex-col gap-3">
-          <a href={data.demoUrl} target="_blank" rel="noopener noreferrer" data-magnetic class="btn-liquid inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold">
+          <a
+            href={data.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            class="btn-liquid inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+          >
             Ver demo en vivo ↗
           </a>
-          <a href={data.repoUrl} target="_blank" rel="noopener noreferrer" data-magnetic class="glass-card inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[var(--text-primary)]">
+          <a
+            href={data.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            class="glass-card inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[var(--text-primary)]"
+          >
             Código en GitHub ↗
           </a>
         </div>
       </aside>
     </div>
 
-    <nav aria-label="Siguiente proyecto" class="mt-24 border-t border-[var(--glass-border)] pt-10" data-reveal>
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">Siguiente proyecto</p>
-      <a href={`/proyectos/${nextProject.id}/`} class="group mt-4 flex items-center justify-between gap-6">
+    <nav
+      aria-label="Siguiente proyecto"
+      class="mt-24 border-t border-[var(--glass-border)] pt-10"
+      data-reveal
+    >
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">
+        Siguiente proyecto
+      </p>
+      <a
+        href={`/proyectos/${nextProject.id}/`}
+        class="group mt-4 flex items-center justify-between gap-6"
+      >
         <span class="font-display text-3xl font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)] sm:text-5xl">
           {nextProject.data.title}
         </span>
-        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border)] text-[var(--text-secondary)] transition-transform group-hover:translate-x-1 group-hover:border-[var(--accent-cyan)]" aria-hidden="true">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        <span
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border)] text-[var(--text-secondary)] transition-transform group-hover:translate-x-1 group-hover:border-[var(--accent-cyan)]"
+          aria-hidden="true"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </span>
       </a>
     </nav>

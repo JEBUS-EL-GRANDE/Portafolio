@@ -1,3 +1,5 @@
+/* Barra de navegación fija en Preact con detección de scroll, resaltado de sección activa mediante IntersectionObserver, 
+menú móvil y selector de tema claro/oscuro (data-theme). */
 import { useEffect, useState } from 'preact/hooks';
 import { SECTION_VISIBILITY } from '../config/sections';
 
@@ -93,11 +95,10 @@ export default function Navbar() {
     <header class="fixed top-4 left-1/2 z-50 w-[calc(100%-1.5rem)] -translate-x-1/2 pointer-events-none">
       <nav
         aria-label="Navegación principal"
-        class={`pointer-events-auto mx-auto flex items-center justify-between rounded-full border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled
+        class={`pointer-events-auto mx-auto flex items-center justify-between rounded-full border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled
             ? 'max-w-2xl px-4 py-2 shadow-2xl'
             : 'max-w-4xl px-6 py-3 shadow-lg'
-        }`}
+          }`}
         style="background: var(--glass-bg); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); border-color: var(--glass-border); box-shadow: inset 0 1px 0 0 var(--glass-inner-glow), var(--glass-shadow);"
       >
         <a
@@ -124,11 +125,10 @@ export default function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  class={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
-                    isActive
+                  class={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${isActive
                       ? 'text-[var(--text-primary)] bg-white/10 light:bg-black/10'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5'
-                  }`}
+                    }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   {link.label}
@@ -193,11 +193,10 @@ export default function Navbar() {
               <a
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                class={`block rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors ${
-                  activeSection === link.section
+                class={`block rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors ${activeSection === link.section
                     ? 'bg-white/10 text-[var(--text-primary)]'
                     : 'text-[var(--text-secondary)] hover:bg-white/5 hover:text-[var(--text-primary)]'
-                }`}
+                  }`}
               >
                 {link.label}
               </a>

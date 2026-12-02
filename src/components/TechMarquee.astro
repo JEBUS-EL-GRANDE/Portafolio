@@ -1,9 +1,9 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import TechIcon from './TechIcon.astro';
+import type { CollectionEntry } from "astro:content";
+import TechIcon from "./TechIcon.astro";
 
 interface Props {
-  tech: CollectionEntry<'tech'>[];
+  tech: CollectionEntry<"tech">[];
 }
 
 const { tech } = Astro.props;
@@ -11,11 +11,17 @@ const firstRow = tech.filter((_, index) => index % 2 === 0);
 const secondRow = tech.filter((_, index) => index % 2 === 1).reverse();
 ---
 
+<!--Carrusel infinito (marquee) de dos filas en direcciones opuestas con píldoras de las tecnologías del portafolio -->
 <div class="relative overflow-hidden py-6 sm:py-8" aria-hidden="true">
   <div class="marquee-track relative flex flex-col gap-4 sm:gap-5">
     {[firstRow, secondRow].map((row, rowIndex) => (
       <div class="marquee-mask flex overflow-hidden">
-        <div class:list={['flex shrink-0 items-center gap-3 sm:gap-4', rowIndex === 0 ? 'animate-marquee-left' : 'animate-marquee-right']}>
+        <div
+          class:list={[
+            "flex shrink-0 items-center gap-3 sm:gap-4",
+            rowIndex === 0 ? "animate-marquee-left" : "animate-marquee-right",
+          ]}
+        >
           {Array.from({ length: 2 }).map(() => (
             <div class="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4">
               {row.map((item) => (
@@ -24,7 +30,9 @@ const secondRow = tech.filter((_, index) => index % 2 === 1).reverse();
                   style={`background: var(--glass-bg); color: ${item.data.color}`}
                 >
                   <TechIcon name={item.data.icon} class="h-5 w-5" />
-                  <span class="whitespace-nowrap text-xs font-medium text-[var(--text-secondary)]">{item.data.name}</span>
+                  <span class="whitespace-nowrap text-xs font-medium text-[var(--text-secondary)]">
+                    {item.data.name}
+                  </span>
                 </div>
               ))}
             </div>

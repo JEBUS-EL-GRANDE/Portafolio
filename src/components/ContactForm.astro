@@ -1,54 +1,114 @@
 ---
-import GenerativeCanvas from './GenerativeCanvas.tsx';
+import GenerativeCanvas from "./GenerativeCanvas.tsx";
 
 const socials = [
-  { label: 'GitHub', handle: '@JEBUS-EL-GRANDE', href: 'https://github.com/JEBUS-EL-GRANDE' },
   {
-    label: 'LinkedIn',
-    handle: '/in/juan-ernesto-cordero-pozo',
-    href: 'https://www.linkedin.com/in/juan-ernesto-cordero-pozo-936260432?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    label: "GitHub",
+    handle: "@JEBUS-EL-GRANDE",
+    href: "https://github.com/JEBUS-EL-GRANDE",
   },
-  { label: 'Email', handle: 'juanernestocorderopozo@gmail.com', href: 'mailto:juanernestocorderopozo@gmail.com' },
+  {
+    label: "LinkedIn",
+    handle: "/in/juan-ernesto-cordero-pozo",
+    href: "https://www.linkedin.com/in/juan-ernesto-cordero-pozo-936260432?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  },
+  {
+    label: "Email",
+    handle: "juanernestocorderopozo@gmail.com",
+    href: "mailto:juanernestocorderopozo@gmail.com",
+  },
 ];
 ---
 
-<section id="contacto" aria-labelledby="contacto-titulo" class="relative w-full overflow-hidden pb-28 pt-36 md:pb-40 md:pt-56">
+<!--Sección de contacto con fondo generativo (GenerativeCanvas), enlaces sociales (GitHub, LinkedIn, Email) y formulario conectado a Formspree. -->
+<section
+  id="contacto"
+  aria-labelledby="contacto-titulo"
+  class="relative w-full overflow-hidden pb-28 pt-36 md:pb-40 md:pt-56"
+>
   <GenerativeCanvas preset="contact" client:visible />
 
   <div class="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
     <div class="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
       <div>
-        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-magenta)]" data-reveal>Contacto</p>
-        <h2 id="contacto-titulo" class="font-display text-6xl font-bold leading-[0.95] tracking-tight text-[var(--text-primary)] sm:text-7xl lg:text-8xl" data-reveal data-reveal-delay="0.06">
+        <p
+          class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-magenta)]"
+          data-reveal
+        >
+          Contacto
+        </p>
+        <h2
+          id="contacto-titulo"
+          class="font-display text-6xl font-bold leading-[0.95] tracking-tight text-[var(--text-primary)] sm:text-7xl lg:text-8xl"
+          data-reveal
+          data-reveal-delay="0.06"
+        >
           Hablemos<span class="text-[var(--accent-violet)]">.</span>
         </h2>
-        <p class="mt-8 max-w-md text-base leading-relaxed text-[var(--text-secondary)]" data-reveal data-reveal-delay="0.12">
-          Cuéntame qué estás construyendo, qué problema quieres resolver o simplemente di hola. Respondo a todos los mensajes en menos de 48 horas.
+        <p
+          class="mt-8 max-w-md text-base leading-relaxed text-[var(--text-secondary)]"
+          data-reveal
+          data-reveal-delay="0.12"
+        >
+          Cuéntame qué estás construyendo, qué problema quieres resolver o
+          simplemente di hola. Respondo a todos los mensajes en menos de 48
+          horas.
         </p>
 
-        <ul class="mt-10 flex flex-col gap-3" data-reveal data-reveal-delay="0.18">
+        <ul
+          class="mt-10 flex flex-col gap-3"
+          data-reveal
+          data-reveal-delay="0.18"
+        >
           {socials.map((social) => (
             <li>
               <a
                 href={social.href}
                 class="group inline-flex items-baseline gap-3 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-                target={social.href.startsWith('http') ? '_blank' : undefined}
-                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                target={social.href.startsWith("http") ? "_blank" : undefined}
+                rel={
+                  social.href.startsWith("http")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
               >
-                <span class="w-20 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">{social.label}</span>
-                <span class="border-b border-white/10 pb-0.5 transition-colors group-hover:border-[var(--accent-cyan)]">{social.handle}</span>
+                <span class="w-20 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  {social.label}
+                </span>
+                <span class="border-b border-white/10 pb-0.5 transition-colors group-hover:border-[var(--accent-cyan)]">
+                  {social.handle}
+                </span>
               </a>
             </li>
           ))}
         </ul>
       </div>
 
-      <div class="glass-card rounded-[2rem] p-6 sm:p-8" data-spotlight data-reveal data-reveal-delay="0.1">
-        <form id="contact-form" action="https://formspree.io/f/xvkajpdg" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio" />
+      <div
+        class="glass-card rounded-[2rem] p-6 sm:p-8"
+        data-spotlight
+        data-reveal
+        data-reveal-delay="0.1"
+      >
+        <form
+          id="contact-form"
+          action="https://formspree.io/f/xvkajpdg"
+          method="POST"
+          novalidate
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value="Nuevo mensaje desde el portafolio"
+          />
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
-              <label for="contact-name" class="mb-2 block text-xs font-medium text-[var(--text-secondary)]">Nombre</label>
+              <label
+                for="contact-name"
+                class="mb-2 block text-xs font-medium text-[var(--text-secondary)]"
+              >
+                Nombre
+              </label>
               <input
                 id="contact-name"
                 name="name"
@@ -60,11 +120,21 @@ const socials = [
                 required
                 minlength="2"
               />
-              <p id="error-name" data-error-for="name" class="field-error" aria-live="polite"></p>
+              <p
+                id="error-name"
+                data-error-for="name"
+                class="field-error"
+                aria-live="polite"
+              ></p>
             </div>
 
             <div>
-              <label for="contact-email" class="mb-2 block text-xs font-medium text-[var(--text-secondary)]">Email</label>
+              <label
+                for="contact-email"
+                class="mb-2 block text-xs font-medium text-[var(--text-secondary)]"
+              >
+                Email
+              </label>
               <input
                 id="contact-email"
                 name="email"
@@ -75,12 +145,22 @@ const socials = [
                 aria-describedby="error-email"
                 required
               />
-              <p id="error-email" data-error-for="email" class="field-error" aria-live="polite"></p>
+              <p
+                id="error-email"
+                data-error-for="email"
+                class="field-error"
+                aria-live="polite"
+              ></p>
             </div>
           </div>
 
           <div class="mt-1">
-            <label for="contact-message" class="mb-2 block text-xs font-medium text-[var(--text-secondary)]">Mensaje</label>
+            <label
+              for="contact-message"
+              class="mb-2 block text-xs font-medium text-[var(--text-secondary)]"
+            >
+              Mensaje
+            </label>
             <textarea
               id="contact-message"
               name="message"
@@ -91,17 +171,40 @@ const socials = [
               required
               minlength="10"
             ></textarea>
-            <p id="error-message" data-error-for="message" class="field-error" aria-live="polite"></p>
+            <p
+              id="error-message"
+              data-error-for="message"
+              class="field-error"
+              aria-live="polite"
+            ></p>
           </div>
 
           <div class="mt-3 flex flex-wrap items-center gap-5">
-            <button type="submit" data-magnetic class="btn-liquid inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-70">
+            <button
+              type="submit"
+              data-magnetic
+              class="btn-liquid inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-70"
+            >
               Enviar mensaje
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M5 12h14M13 6l6 6M13 18l6-6" />
               </svg>
             </button>
-            <p id="form-status" class="text-xs text-[var(--text-muted)]" role="status" aria-live="polite"></p>
+            <p
+              id="form-status"
+              class="text-xs text-[var(--text-muted)]"
+              role="status"
+              aria-live="polite"
+            ></p>
           </div>
         </form>
       </div>

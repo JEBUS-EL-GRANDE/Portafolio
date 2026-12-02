@@ -1,3 +1,8 @@
+/**(lógica del cliente)
+src/scripts/interactions.ts: Controla las interacciones del navegador con GSAP, ScrollTrigger y Lenis: scroll suave, 
+animaciones de entrada (data-reveal), progreso de la línea de tiempo, efecto spotlight, inclinación 3D (data-tilt), botones magnéticos (data-magnetic), 
+distorsión líquida de imágenes y validación/envío del formulario de contacto.
+ */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';

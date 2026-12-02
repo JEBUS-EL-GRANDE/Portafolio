@@ -1,47 +1,70 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import TechMarquee from '../components/TechMarquee.astro';
-import TechGrid from '../components/TechGrid.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import About from '../components/About.astro';
-import ContactForm from '../components/ContactForm.astro';
-import { SECTION_VISIBILITY } from '../config/sections';
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import TechMarquee from "../components/TechMarquee.astro";
+import TechGrid from "../components/TechGrid.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import About from "../components/About.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { SECTION_VISIBILITY } from "../config/sections";
 
-const projects = (await getCollection('projects', ({ data }) => data.featured)).sort(
-  (a, b) => a.data.order - b.data.order
+const projects = (
+  await getCollection("projects", ({ data }) => data.featured)
+).sort((a, b) => a.data.order - b.data.order);
+const tech = (await getCollection("tech")).sort(
+  (a, b) => b.data.years - a.data.years,
 );
-const tech = (await getCollection('tech')).sort((a, b) => b.data.years - a.data.years);
 
 const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Juan Cordero',
-  url: 'https://alejandrovega.dev',
-  email: 'mailto:juanernestocorderopozo@gmail.com',
-  jobTitle: 'Desarrollador Full Stack',
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Juan Cordero",
+  url: "https://alejandrovega.dev",
+  email: "mailto:juanernestocorderopozo@gmail.com",
+  jobTitle: "Desarrollador Full Stack",
   description:
-    'Arquitecto web y desarrollador full stack especializado en interfaces creativas, rendimiento y accesibilidad.',
+    "Arquitecto web y desarrollador full stack especializado en interfaces creativas, rendimiento y accesibilidad.",
   sameAs: [
-    'https://github.com/JEBUS-EL-GRANDE',
-    'https://www.linkedin.com/in/juan-ernesto-cordero-pozo-936260432?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    "https://github.com/JEBUS-EL-GRANDE",
+    "https://www.linkedin.com/in/juan-ernesto-cordero-pozo-936260432?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   ],
   knowsAbout: tech.map((item) => item.data.name),
 };
 ---
 
+<!--Página de inicio (/); carga las colecciones projects y tech, inyecta datos estructurados (Person) y ensambla Hero,
+ TechMarquee, TechGrid, proyectos (según visibilidad), About (según visibilidad) y ContactForm.-->
 <BaseLayout schema={personSchema}>
   <Hero />
 
-  <section id="tecnologias" aria-labelledby="tecnologias-titulo" class="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28">
+  <section
+    id="tecnologias"
+    aria-labelledby="tecnologias-titulo"
+    class="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28"
+  >
     <header class="mb-6 max-w-2xl">
-      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-cyan)]" data-reveal>Stack</p>
-      <h2 id="tecnologias-titulo" class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-5xl" data-reveal data-reveal-delay="0.06">
+      <p
+        class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-cyan)]"
+        data-reveal
+      >
+        Stack
+      </p>
+      <h2
+        id="tecnologias-titulo"
+        class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-5xl"
+        data-reveal
+        data-reveal-delay="0.06"
+      >
         Herramientas que <span class="text-[var(--text-muted)]">domino</span>
       </h2>
-      <p class="mt-5 text-base leading-relaxed text-[var(--text-secondary)]" data-reveal data-reveal-delay="0.12">
-        Una selección práctica de tecnologías que uso para llevar una idea de cero a producción. Ninguna por moda, todas por criterio.
+      <p
+        class="mt-5 text-base leading-relaxed text-[var(--text-secondary)]"
+        data-reveal
+        data-reveal-delay="0.12"
+      >
+        Una selección práctica de tecnologías que uso para llevar una idea de
+        cero a producción. Ninguna por moda, todas por criterio.
       </p>
     </header>
 
@@ -50,24 +73,50 @@ const personSchema = {
   </section>
 
   {SECTION_VISIBILITY.projects && (
-    <section id="proyectos" aria-labelledby="proyectos-titulo" class="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28">
+    <section
+      id="proyectos"
+      aria-labelledby="proyectos-titulo"
+      class="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28"
+    >
       <header class="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div class="max-w-2xl">
-          <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-violet)]" data-reveal>Trabajo seleccionado</p>
-          <h2 id="proyectos-titulo" class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-5xl" data-reveal data-reveal-delay="0.06">
+          <p
+            class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent-violet)]"
+            data-reveal
+          >
+            Trabajo seleccionado
+          </p>
+          <h2
+            id="proyectos-titulo"
+            class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-5xl"
+            data-reveal
+            data-reveal-delay="0.06"
+          >
             Proyectos <span class="text-[var(--text-muted)]">destacados</span>
           </h2>
-          <p class="mt-5 text-base leading-relaxed text-[var(--text-secondary)]" data-reveal data-reveal-delay="0.12">
-            Seis casos reales donde el rendimiento, la arquitectura y la estética tuvieron que convivir. Pasa el cursor para sentir el líquido.
+          <p
+            class="mt-5 text-base leading-relaxed text-[var(--text-secondary)]"
+            data-reveal
+            data-reveal-delay="0.12"
+          >
+            Seis casos reales donde el rendimiento, la arquitectura y la
+            estética tuvieron que convivir. Pasa el cursor para sentir el
+            líquido.
           </p>
         </div>
-        <p class="shrink-0 text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]" data-reveal data-reveal-delay="0.18">
-          {String(projects.length).padStart(2, '0')} proyectos · 2024—2026
+        <p
+          class="shrink-0 text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]"
+          data-reveal
+          data-reveal-delay="0.18"
+        >
+          {String(projects.length).padStart(2, "0")} proyectos · 2024—2026
         </p>
       </header>
 
       <ul class="bento-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[17rem]">
-        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+        {projects.map((project, index) => (
+          <ProjectCard project={project} index={index} />
+        ))}
       </ul>
     </section>
   )}

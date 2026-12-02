@@ -1,15 +1,19 @@
 ---
-import GenerativeCanvas from './GenerativeCanvas.tsx';
-import { SECTION_VISIBILITY } from '../config/sections';
+import GenerativeCanvas from "./GenerativeCanvas.tsx";
+import { SECTION_VISIBILITY } from "../config/sections";
 
-const firstName = 'Juan';
-const lastName = 'Cordero';
-const primaryCtaHref = SECTION_VISIBILITY.projects ? '#proyectos' : '#tecnologias';
-const primaryCtaLabel = SECTION_VISIBILITY.projects ? 'Ver proyectos' : 'Ver tecnologías';
+const firstName = "Juan";
+const lastName = "Cordero";
+const primaryCtaHref = SECTION_VISIBILITY.projects
+  ? "#proyectos"
+  : "#tecnologias";
+const primaryCtaLabel = SECTION_VISIBILITY.projects
+  ? "Ver proyectos"
+  : "Ver tecnologías";
 const roles = [
-  'Desarrollador Full Stack',
-  'Arquitecto de interfaces',
-  'Ingeniero creativo WebGL',
+  "Desarrollador Full Stack",
+  "Arquitecto de interfaces",
+  "Ingeniero creativo WebGL",
 ];
 
 let letterIndex = 0;
@@ -17,6 +21,7 @@ const toLetters = (word: string) =>
   [...word].map((letter) => ({ letter, index: letterIndex++ }));
 ---
 
+<!--Sección principal de bienvenida (#inicio) con badge de disponibilidad, título animado letra por letra, rotador de roles, descripción y botones de acción. -->
 <section
   id="inicio"
   aria-labelledby="hero-titulo"
@@ -26,67 +31,104 @@ const toLetters = (word: string) =>
 
   <div class="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
     <div class="max-w-5xl">
-    <p
-      class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs font-medium tracking-wide text-[var(--text-secondary)]"
-      style="background: var(--glass-bg); backdrop-filter: blur(16px);"
-      data-reveal
-    >
-      <span class="relative flex h-2 w-2" aria-hidden="true">
-        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-emerald)] opacity-60"></span>
-        <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-emerald)]"></span>
-      </span>
-      Disponible para nuevos proyectos · 2026
-    </p>
-
-    <h1
-      id="hero-titulo"
-      aria-label="Juan Cordero"
-      class="font-display text-[clamp(3.6rem,14vw,11rem)] font-bold leading-[0.82] tracking-[-0.06em] text-[var(--text-primary)]"
-    >
-      <span aria-hidden="true" class="block">
-        {toLetters(firstName).map(({ letter, index }) => (
-          <span class="hero-char" style={`--char-index:${index}`}>{letter}</span>
-        ))}
-      </span>
-      <span aria-hidden="true" class="text-gradient block">
-        {toLetters(lastName).map(({ letter, index }) => (
-          <span class="hero-char" style={`--char-index:${index}`}>{letter}</span>
-        ))}
-      </span>
-    </h1>
-
-    <p class="sr-only">
-      Desarrollador Full Stack, arquitecto de interfaces e ingeniero creativo WebGL.
-    </p>
-
-    <div class="mt-10 flex min-h-16 flex-col gap-1 sm:mt-12" data-reveal data-reveal-delay="0.6">
-      <p class="text-sm uppercase tracking-[0.28em] text-[var(--text-muted)]">Construyo como</p>
-      <div class="role-rotator relative font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-4xl" aria-hidden="true">
-        {roles.map((role) => <span class="whitespace-nowrap">{role}</span>)}
-      </div>
-    </div>
-
-    <p class="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg" data-reveal data-reveal-delay="0.7">
-      Transformo ideas complejas en experiencias web rápidas, accesibles y memorables.
-      Del sistema de diseño al shader, pasando por la arquitectura del servidor.
-    </p>
-
-    <div class="mt-10 flex flex-wrap items-center gap-4" data-reveal data-reveal-delay="0.8">
-      <a
-        href={primaryCtaHref}
-        data-magnetic
-        class="btn-liquid inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold"
+      <p
+        class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs font-medium tracking-wide text-[var(--text-secondary)]"
+        style="background: var(--glass-bg); backdrop-filter: blur(16px);"
+        data-reveal
       >
-        {primaryCtaLabel}
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
-    </div>
+        <span class="relative flex h-2 w-2" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-emerald)] opacity-60"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-emerald)]"></span>
+        </span>
+        Disponible para nuevos proyectos · 2026
+      </p>
+
+      <h1
+        id="hero-titulo"
+        aria-label="Juan Cordero"
+        class="font-display text-[clamp(3.6rem,14vw,11rem)] font-bold leading-[0.82] tracking-[-0.06em] text-[var(--text-primary)]"
+      >
+        <span aria-hidden="true" class="block">
+          {toLetters(firstName).map(({ letter, index }) => (
+            <span class="hero-char" style={`--char-index:${index}`}>
+              {letter}
+            </span>
+          ))}
+        </span>
+        <span aria-hidden="true" class="text-gradient block">
+          {toLetters(lastName).map(({ letter, index }) => (
+            <span class="hero-char" style={`--char-index:${index}`}>
+              {letter}
+            </span>
+          ))}
+        </span>
+      </h1>
+
+      <p class="sr-only">
+        Desarrollador Full Stack, arquitecto de interfaces e ingeniero creativo
+        WebGL.
+      </p>
+
+      <div
+        class="mt-10 flex min-h-16 flex-col gap-1 sm:mt-12"
+        data-reveal
+        data-reveal-delay="0.6"
+      >
+        <p class="text-sm uppercase tracking-[0.28em] text-[var(--text-muted)]">
+          Construyo como
+        </p>
+        <div
+          class="role-rotator relative font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-4xl"
+          aria-hidden="true"
+        >
+          {roles.map((role) => (
+            <span class="whitespace-nowrap">{role}</span>
+          ))}
+        </div>
+      </div>
+
+      <p
+        class="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+        data-reveal
+        data-reveal-delay="0.7"
+      >
+        Transformo ideas complejas en experiencias web rápidas, accesibles y
+        memorables. Del sistema de diseño al shader, pasando por la arquitectura
+        del servidor.
+      </p>
+
+      <div
+        class="mt-10 flex flex-wrap items-center gap-4"
+        data-reveal
+        data-reveal-delay="0.8"
+      >
+        <a
+          href={primaryCtaHref}
+          data-magnetic
+          class="btn-liquid inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold"
+        >
+          {primaryCtaLabel}
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 
-  <div class="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--text-muted)] md:flex" aria-hidden="true">
+  <div
+    class="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--text-muted)] md:flex"
+    aria-hidden="true"
+  >
     <span class="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
     <span class="relative h-12 w-px overflow-hidden bg-white/10">
       <span class="absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_2.4s_ease-in-out_infinite] bg-gradient-to-b from-transparent via-[var(--accent-cyan)] to-transparent"></span>

@@ -1,3 +1,5 @@
+/*Componente interactivo en Preact que renderiza un cursor personalizado con estela suave cuando el dispositivo
+ tiene puntero fino y no prefiere movimiento reducido. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 export default function Cursor() {
@@ -108,9 +110,8 @@ export default function Cursor() {
   return (
     <div
       aria-hidden="true"
-      class={`pointer-events-none fixed inset-0 z-[9999] transition-opacity duration-200 ${
-        visible ? 'opacity-100' : 'opacity-0'
-      }`}
+      class={`pointer-events-none fixed inset-0 z-[9999] transition-opacity duration-200 ${visible ? 'opacity-100' : 'opacity-0'
+        }`}
     >
       <svg class="absolute h-0 w-0" focusable="false">
         <defs>

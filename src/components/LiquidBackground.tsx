@@ -1,3 +1,4 @@
+/*Fondo WebGL (usando ogl y shaders GLSL con ruido Simplex) que crea un efecto líquido reactivo al movimiento del cursor y al tema claro/oscuro. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Mesh, Program, Renderer, Triangle } from 'ogl';
 
@@ -261,9 +262,8 @@ export default function LiquidBackground() {
     >
       {/* CSS Fallback & instant paint layer */}
       <div
-        class={`absolute inset-0 transition-opacity duration-700 ${
-          webglActive ? 'opacity-0' : 'opacity-100'
-        }`}
+        class={`absolute inset-0 transition-opacity duration-700 ${webglActive ? 'opacity-0' : 'opacity-100'
+          }`}
       >
         <div
           class="fallback-blob-1 absolute -top-32 -left-24 h-[38rem] w-[38rem] rounded-full opacity-35 blur-[110px]"
@@ -282,9 +282,8 @@ export default function LiquidBackground() {
       {/* WebGL OGL Canvas container */}
       <div
         ref={containerRef}
-        class={`absolute inset-0 transition-opacity duration-700 ${
-          webglActive ? 'opacity-100' : 'opacity-0'
-        }`}
+        class={`absolute inset-0 transition-opacity duration-700 ${webglActive ? 'opacity-100' : 'opacity-0'
+          }`}
       />
     </div>
   );

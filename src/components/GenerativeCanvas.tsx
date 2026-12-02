@@ -1,3 +1,4 @@
+/* Lienzo <canvas> en Preact que dibuja animaciones matemáticas de 20,000 puntos con dos modos (hero y contact). */
 import { useEffect, useRef } from 'preact/hooks';
 
 export type CanvasPreset = 'hero' | 'contact';
@@ -39,7 +40,7 @@ const PRESETS: Record<CanvasPreset, PresetConfig> = {
       return { scale, centerX, centerY };
     },
     drawPoints: (ctx, t) => {
-      for (let i = POINT_COUNT; i--; ) {
+      for (let i = POINT_COUNT; i--;) {
         const y = i / 99;
         const k = 8 * Math.cos(y < 59 ? i % 9 : i * 4);
         const e = y / 7 - 16;
@@ -76,7 +77,7 @@ const PRESETS: Record<CanvasPreset, PresetConfig> = {
       return { scale, centerX, centerY };
     },
     drawPoints: (ctx, t) => {
-      for (let i = POINT_COUNT; i--; ) {
+      for (let i = POINT_COUNT; i--;) {
         const y = i / 470;
         const k = (5 + Math.sin(y - t) * 2) * Math.cos(i / 40);
         const e = y / 6 - 13;
