@@ -1,10 +1,3 @@
-//El esquema que valida ese JSON está en content.config.ts 'Frontend',
-//'Backend',
-//'Bases de datos',
-//'DevOps',
-//'Herramientas',
-//este seccion de archivos  (datos y contenido)
-//src/content/tech.json: Listado en JSON de todas las tecnologías del stack (id, nombre, categoría, nivel, años, color e icono).
 [
   {
     "id": "typescript",

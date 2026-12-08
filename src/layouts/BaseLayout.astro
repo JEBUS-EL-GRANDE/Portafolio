@@ -1,7 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import Navbar from "../components/Navbar.tsx";
-import Cursor from "../components/Cursor.tsx";
 import LiquidBackground from "../components/LiquidBackground.tsx";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -35,7 +34,7 @@ const ogImageURL = new URL(ogImage, Astro.site ?? Astro.url);
 
 <!--(plantillas)
 src/layouts/BaseLayout.astro: Plantilla HTML base para todas las páginas; gestiona metadatos SEO/Open Graph/JSON-LD, ClientRouter, script inicial del tema, fondo líquido,
- barra de navegación, cursor, pie de página, filtro SVG líquido y carga de interactions.ts. -->
+ barra de navegación, pie de página, filtro SVG líquido y carga de interactions.ts. -->
 <!doctype html>
 <html lang="es">
   <head>
@@ -96,7 +95,6 @@ src/layouts/BaseLayout.astro: Plantilla HTML base para todas las páginas; gesti
 
     <LiquidBackground client:visible />
     <Navbar client:idle />
-    <Cursor client:idle />
 
     <main id="contenido">
       <slot />

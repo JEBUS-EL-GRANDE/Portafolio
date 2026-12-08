@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import TechMarquee from "../components/TechMarquee.astro";
-import TechGrid from "../components/TechGrid.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import About from "../components/About.astro";
 import ContactForm from "../components/ContactForm.astro";
@@ -56,20 +55,19 @@ const personSchema = {
         data-reveal
         data-reveal-delay="0.06"
       >
-        Herramientas que <span class="text-[var(--text-muted)]">domino</span>
+        Herramientas que <span class="text-[var(--text-muted)]">utilizo</span>
       </h2>
       <p
         class="mt-5 text-base leading-relaxed text-[var(--text-secondary)]"
         data-reveal
         data-reveal-delay="0.12"
       >
-        Una selección práctica de tecnologías que uso para llevar una idea de
-        cero a producción. Ninguna por moda, todas por criterio.
+        Una seleccion de tecnologias que uso para llevar una idea de
+        cero a produccion.
       </p>
     </header>
 
     <TechMarquee tech={tech} />
-    <TechGrid tech={tech} />
   </section>
 
   {SECTION_VISIBILITY.projects && (
@@ -99,9 +97,8 @@ const personSchema = {
             data-reveal
             data-reveal-delay="0.12"
           >
-            Seis casos reales donde el rendimiento, la arquitectura y la
-            estética tuvieron que convivir. Pasa el cursor para sentir el
-            líquido.
+            4 proyectos realizados como practica propia. Pasa el cursor para sentir el
+            liquido.
           </p>
         </div>
         <p

@@ -1,35 +1,35 @@
 ---
-title: "Kronos Ledger"
-description: "Motor de conciliación financiera multi-divisa con idempotencia estricta, auditoría inmutable y panel operativo."
-image: "../../assets/images/projects/kronos-pay.png"
-imageAlt: "Dashboard financiero de Kronos Ledger con curvas de liquidez en tonos esmeralda y cian"
-tags: ["TypeScript", "Node.js", "PostgreSQL", "Redis", "Kubernetes"]
-demoUrl: "https://kronos-ledger.example.dev"
-repoUrl: "https://github.com/alejandrovega/kronos-ledger"
+title: "ForMusica"
+description: "Experiencia musical web inmersiva con escenas 3D, audio y transiciones cinematográficas en pantalla completa."
+image: "../../assets/images/projects/04ProyForMusic.png"
+imageAlt: "Portada de ForMusica con estética cyberpunk y escena musical 3D"
+tags: ["Three.js", "GSAP", "Astro", "Blender 3D"]
+demoUrl: "https://jebus-el-grande.github.io/ForMusica/"
+repoUrl: "https://github.com/JEBUS-EL-GRANDE/ForMusica"
 bentoSize: "standard"
-order: 3
+order: 4
 year: "2025"
-role: "Senior Full Stack Engineer"
-accentColor: "#10b981"
+role: "Creative Developer"
+accentColor: "#a855f7"
 metrics:
-  - label: "Disponibilidad"
-    value: "99.99%"
-  - label: "Transacciones / día"
-    value: "850K"
-  - label: "Conciliación"
-    value: "Tiempo real"
+  - label: "Escenas"
+    value: "3D"
+  - label: "Audio"
+    value: "Interactivo"
+  - label: "Transiciones"
+    value: "GSAP"
 featured: true
 ---
 
 ## El reto
 
-Unificar liquidaciones en 18 monedas distintas con garantías de doble entrada contable, evitando bloqueos de base de datos bajo picos de tráfico en cierres diarios.
+Combinar música, visuales 3D y navegación interactiva en una sola experiencia web que se sienta cinematográfica y fluida.
 
 ## Arquitectura y solución
 
-Implementé un libro mayor inmutable sobre **PostgreSQL** particionado por rango temporal, combinado con bloqueos distribuidos ligeros en **Redis** y colas idempotentes en **Node.js**.
+Construí una experiencia inmersiva con **Astro**, **Three.js** y assets de **Blender 3D**, sincronizando escenas, audio y transiciones con **GSAP**.
 
 ### Decisiones clave
-- **Contabilidad de doble entrada verificable**: invariantes aplicadas tanto a nivel de dominio como en constraints SQL.
-- **Panel de auditoría instantánea**: búsqueda por trace ID y exportación certificada en segundos.
-- **Despliegues sin caída**: migraciones expand-and-contract automatizadas en Kubernetes.
+- **Escenarios 3D**: mundos visuales renderizados en WebGL para cada pista.
+- **Ritmo cinematográfico**: transiciones y animaciones coordinadas con GSAP.
+- **Experiencia inmersiva**: interfaz en pantalla completa enfocada en música y atmósfera.

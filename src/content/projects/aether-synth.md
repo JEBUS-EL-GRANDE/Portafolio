@@ -1,35 +1,35 @@
 ---
-title: "Aether Synth"
-description: "Sintetizador modular colaborativo en el navegador con procesamiento DSP vía AudioWorklet y shaders reactivos."
-image: "../../assets/images/projects/aether-audio.png"
-imageAlt: "Vista previa de Aether Synth con analizador espectral luminoso y controles modulares"
-tags: ["WebGL", "TypeScript", "Rust", "WASM", "Tailwind CSS"]
-demoUrl: "https://aether-synth.example.dev"
-repoUrl: "https://github.com/alejandrovega/aether-synth"
+title: "Chat en Tiempo Real"
+description: "Aplicación de chat en tiempo real con salas por enlace, mensajes instantáneos y una interfaz ligera en el navegador."
+image: "../../assets/images/projects/03chatEnTiempoReal.png"
+imageAlt: "Interfaz de chat en tiempo real con mensajes y sala compartida"
+tags: ["JavaScript", "Firebase", "Tiempo real", "Web"]
+demoUrl: "https://jebus-el-grande.github.io/ChatJebus/#group=a9ihRycCGSalFobPdkui"
+repoUrl: "https://github.com/JEBUS-EL-GRANDE/ChatJebus"
 bentoSize: "standard"
-order: 2
-year: "2025"
-role: "Creative Technologist"
-accentColor: "#22d3ee"
+order: 3
+year: "2024"
+role: "Desarrollador Web"
+accentColor: "#22c55e"
 metrics:
-  - label: "Latencia de audio"
-    value: "4.2 ms"
-  - label: "Motor DSP"
-    value: "Rust + WASM"
-  - label: "Framerate visual"
-    value: "120 FPS"
+  - label: "Mensajería"
+    value: "Instantánea"
+  - label: "Salas"
+    value: "Por enlace"
+  - label: "Sync"
+    value: "Tiempo real"
 featured: true
 ---
 
 ## El reto
 
-Ejecutar síntesis FM polifónica y efectos de reverberación en el navegador sin bloquear el hilo principal ni producir artefactos de audio cuando el usuario manipula decenas de parámetros simultáneamente.
+Permitir que varias personas conversen al instante desde el navegador, sin instalaciones y con una experiencia simple de compartir.
 
 ## Arquitectura y solución
 
-Compilé el núcleo DSP en **Rust** hacia **WebAssembly** ejecutándose dentro de un `AudioWorklet` aislado, sincronizado mediante `SharedArrayBuffer` con un visualizador espectral en shaders **OGL**.
+Desarrollé un chat web conectado a **Firebase** para sincronizar mensajes en tiempo real, con acceso a salas mediante enlace y una interfaz enfocada en la velocidad.
 
 ### Decisiones clave
-- **Cero asignaciones en tiempo real**: memoria pre-reservada en WASM para garantizar latencia determinista.
-- **Sincronización colaborativa**: patches compartibles por URL y edición multiusuario mediante CRDTs.
-- **Controles táctiles y por teclado**: soporte completo para MIDI Web API y navegación accesible por teclado.
+- **Sincronización en vivo**: mensajes actualizados al instante entre participantes.
+- **Acceso simple**: entrada a salas mediante URL compartible.
+- **Interfaz ligera**: enfoque en claridad y uso rápido desde cualquier dispositivo.

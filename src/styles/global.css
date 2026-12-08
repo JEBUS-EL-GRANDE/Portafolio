@@ -340,16 +340,6 @@
     border-color 0.35s ease;
 }
 
-/* Custom pointer cursor active only when enabled by JS */
-@media (pointer: fine) {
-
-  html.has-custom-cursor,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button,
-  html.has-custom-cursor [role="button"] {
-    cursor: none !important;
-  }
-}
 
 /* Hero character reveal initial state (enhanced with GSAP/CSS) */
 .hero-char {

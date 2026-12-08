@@ -1,39 +1,35 @@
 ---
-title: "Nebula Edge"
-description: "Plataforma de observabilidad distribuida y telemetría en tiempo real para clústeres multi-región con ingesta sub-segundo."
-image: "../../assets/images/projects/nebula-cloud.png"
-imageAlt: "Interfaz oscura de Nebula Edge mostrando gráficas de latencia en tiempo real y topología de nodos"
-tags: ["TypeScript", "Go", "ClickHouse", "WebGL", "Docker"]
-demoUrl: "https://nebula-edge.example.dev"
-repoUrl: "https://github.com/alejandrovega/nebula-edge"
+title: "Galería de Arte Matemático"
+description: "Galería interactiva de arte matemático con p5.js, donde puedes explorar y visualizar figuras generativas en tiempo real."
+image: "../../assets/images/projects/01GaleriaArteMatematico.png"
+imageAlt: "Vista previa de la galería de arte matemático interactivo con figuras generativas en p5.js"
+tags: ["p5.js", "JavaScript", "Astro", "Firebase"]
+demoUrl: "https://jebus-el-grande.github.io/CriaturasMatematicasP5js/"
+repoUrl: "https://github.com/JEBUS-EL-GRANDE/CriaturasMatematicasP5js"
 bentoSize: "large"
 order: 1
-year: "2026"
-role: "Lead Architect & Frontend"
-accentColor: "#8b5cf6"
+year: "2025"
+role: "Creador & Frontend"
+accentColor: "#38bdf8"
 metrics:
-  - label: "Eventos / seg"
-    value: "1.4M+"
-  - label: "Latencia P99"
-    value: "38 ms"
-  - label: "Reducción de costos"
-    value: "-42%"
+  - label: "Figuras"
+    value: "Generativas"
+  - label: "Render"
+    value: "Tiempo real"
+  - label: "Motor"
+    value: "p5.js"
 featured: true
 ---
 
 ## El reto
 
-Los equipos de infraestructura necesitaban inspeccionar trazas distribuidas y métricas de miles de microservicios sin esperar varios minutos por agregaciones pesadas ni sufrir caídas de FPS al visualizar millones de puntos.
+Crear un espacio público donde el arte matemático se pueda explorar de forma visual e interactiva, con una experiencia fluida directamente en el navegador.
 
 ## Arquitectura y solución
 
-Diseñé un pipeline de ingesta en **Go** respaldado por buffers en **Redis** y almacenamiento columnar, junto con un cliente web en **TypeScript** que renderiza series temporales y grafos de dependencias usando buffers WebGL y Workers dedicados para mantener 60 FPS constantes.
+Desarrollé una galería con **Astro** y sketches en **p5.js** ejecutados en un entorno aislado, permitiendo previsualizar cada figura, filtrar por categoría y navegar la colección en tiempo real.
 
 ### Decisiones clave
-- **Streaming binario con WebSockets**: compresión delta de métricas en el borde antes de llegar al navegador.
-- **Consultas predictivas**: precarga inteligente de ventanas temporales adyacentes mientras el usuario hace zoom.
-- **Modo accesible de alto contraste**: paletas en espacio `oklch` validadas para daltonismo y lectura prolongada.
-
-## Resultados
-
-Adoptado por más de 40 equipos de ingeniería internos, reduciendo el tiempo medio de diagnóstico de incidentes (MTTR) en un **58%** durante despliegues críticos.
+- **Render interactivo**: cada figura se ejecuta en un sandbox para mantener la galería segura y estable.
+- **Exploración rápida**: búsqueda y filtros por categoría para encontrar figuras al instante.
+- **Base escalable**: integración preparada para sincronizar y publicar nuevas figuras desde Firestore.
